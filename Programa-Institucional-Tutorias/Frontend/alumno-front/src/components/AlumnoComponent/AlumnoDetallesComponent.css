@@ -1,0 +1,218 @@
+
+.details-container {
+  padding: 36px 24px;
+  font-family: var(--poppins);
+  color: var(--dark);
+  background-color: var(--grey);
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Alinea la tarjeta arriba */
+  min-height: calc(100vh - 56px - 70px); /* Altura aprox. viewport - navbar - footer */
+}
+
+.details-card {
+  background: var(--light);
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 700px; /* Un poco más ancho para detalles */
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.details-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--grey);
+}
+
+.details-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--light-blue); /* Placeholder background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px; /* Tamaño del icono placeholder */
+  color: var(--blue);
+  flex-shrink: 0; /* Evita que se encoja */
+}
+
+.details-header-info h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--dark);
+  margin: 0 0 5px 0; /* Nombre del alumno */
+}
+
+.details-header-info p {
+  font-size: 15px;
+  color: var(--dark-grey); /* Email o No. Control como subtítulo */
+  margin: 0;
+}
+
+.details-body {
+  display: grid;
+  gap: 18px; /* Espacio entre items */
+  /* Considerar grid de 2 columnas en pantallas más grandes */
+  /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start; /* Alinear al inicio por si el valor es largo */
+  gap: 15px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.detail-icon {
+  color: var(--blue);
+  font-size: 20px;
+  margin-top: 2px; /* Ajuste vertical leve */
+  width: 25px; /* Ancho fijo para alinear */
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.detail-content .label {
+  display: block; /* Opcional: si quieres la etiqueta arriba */
+  font-weight: 500;
+  color: var(--dark-grey);
+  margin-bottom: 2px; /* Espacio entre etiqueta y valor */
+  font-size: 13px; /* Etiqueta más pequeña */
+}
+
+.detail-content .value {
+  font-weight: 500; /* Valor un poco más marcado */
+  color: var(--dark);
+}
+
+.details-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--grey);
+}
+
+.btn-back {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--dark-grey);
+  background-color: transparent; /* Botón tipo outline */
+  color: var(--dark-grey);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-back:hover {
+  background-color: var(--grey);
+  border-color: var(--grey);
+  color: var(--dark);
+}
+
+/* Estilo para el mensaje de carga */
+.loading-container {
+  padding: 36px 24px;
+  font-family: var(--poppins);
+  color: var(--dark);
+  background-color: var(--grey);
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Centrar vertical y horizontalmente */
+  min-height: calc(100vh - 56px - 70px);
+  text-align: center;
+}
+
+.loading-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  font-size: 18px;
+  color: var(--dark-grey);
+}
+
+.loading-message i {
+  font-size: 40px;
+  color: var(--blue);
+  /* Animación de spin opcional */
+  /* animation: spin 1.5s linear infinite; */
+}
+
+/* @keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+} */
+
+
+/* Responsividad */
+@media screen and (max-width: 768px) {
+    .details-card {
+        max-width: 90%;
+        padding: 25px 30px;
+    }
+    .details-header {
+        flex-direction: column; /* Apilar avatar y texto */
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .details-avatar {
+        width: 100px; /* Avatar más grande en móvil */
+        height: 100px;
+        font-size: 50px;
+    }
+     .details-body {
+         gap: 15px;
+     }
+}
+
+@media screen and (max-width: 576px) {
+    .details-container {
+        padding: 24px 16px;
+    }
+    .details-card {
+        max-width: 100%;
+        padding: 20px;
+    }
+    .detail-item {
+        flex-direction: column; /* Apilar icono/label y valor */
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .detail-icon {
+        margin-bottom: 3px;
+        width: auto; /* Ancho automático en stack */
+    }
+    .detail-content .label {
+        font-size: 12px;
+    }
+     .detail-content .value {
+        font-size: 14px;
+    }
+    .btn-back {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+
+
+ 

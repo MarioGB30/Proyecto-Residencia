@@ -1,0 +1,384 @@
+/* ===== ESTILOS ESPECÍFICOS PARA FORMULARIO DE SOLICITUDES ===== */
+
+.solicitud-form-card {
+  border-left: 4px solid #1B396A;
+}
+
+.solicitud-form {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Estilos específicos para textareas de solicitud */
+.solicitud-form .textarea-container {
+  min-height: 120px;
+  align-items: flex-start;
+}
+
+.solicitud-form .form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.solicitud-form .form-textarea:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Estilos para el select de alumnos mejorado */
+.solicitud-form .input-container select.form-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+/* Estados de los campos de motivos */
+.motivos-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border: 1px solid #e9ecef;
+}
+
+.motivos-section .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.motivos-section .form-group:last-child {
+  margin-bottom: 0;
+}
+
+/* Indicadores de caracteres para textareas */
+.textarea-counter {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 0.75rem;
+  color: #6c757d;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+}
+
+.textarea-counter.warning {
+  color: #ffc107;
+  background: #fff3cd;
+  border-color: #ffeaa7;
+}
+
+.textarea-counter.danger {
+  color: #dc3545;
+  background: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+/* Ayuda contextual para campos */
+.field-help {
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+  font-style: italic;
+  padding-left: 0.5rem;
+  border-left: 2px solid #e9ecef;
+}
+
+/* Estados de la solicitud con colores */
+.estado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.estado-pendiente {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  color: #856404;
+  border: 1px solid #ffd54f;
+}
+
+.estado-aprobada {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  color: #155724;
+  border: 1px solid #51cf66;
+}
+
+.estado-rechazada {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+  color: #721c24;
+  border: 1px solid #ff6b6b;
+}
+
+/* Preview de información del alumno seleccionado */
+.alumno-preview {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+.alumno-preview.hidden {
+  display: none;
+}
+
+.alumno-preview-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.alumno-avatar {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #1B396A 0%, #2a4a8a 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.alumno-details {
+  flex: 1;
+}
+
+.alumno-nombre {
+  font-weight: 600;
+  color: #1B396A;
+  margin-bottom: 0.25rem;
+}
+
+.alumno-info {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.alumno-info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Estilos para secciones colapsables */
+.collapsible-section {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  background: #f8f9fa;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.collapsible-header:hover {
+  background: #e9ecef;
+}
+
+.collapsible-header h4 {
+  margin: 0;
+  color: #1B396A;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.collapsible-content {
+  padding: 1.5rem;
+  background: white;
+  border-top: 1px solid #e9ecef;
+}
+
+.collapsible-arrow {
+  transition: transform 0.3s ease;
+}
+
+.collapsible-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+/* Efectos de focus mejorados para solicitudes */
+.solicitud-form .input-container:focus-within {
+  border-color: #1B396A;
+  box-shadow: 0 0 0 3px rgba(27, 57, 106, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Estados de validación específicos para solicitudes */
+.solicitud-form .input-container.error {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+  animation: shake 0.5s ease-in-out;
+}
+
+.solicitud-form .input-container.success {
+  border-color: #28a745;
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+/* Animación de shake para errores */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Animación de slide down */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 200px;
+  }
+}
+
+/* Responsive específico para formulario de solicitudes */
+@media (max-width: 768px) {
+  .solicitud-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .alumno-preview-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .alumno-info {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .motivos-section {
+    padding: 1rem;
+  }
+  
+  .collapsible-header {
+    padding: 0.75rem 1rem;
+  }
+  
+  .collapsible-content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .solicitud-form-card {
+    border-left: 3px solid #1B396A;
+  }
+  
+  .estado-badge {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+/* Estilos para el contador de caracteres en tiempo real */
+.char-counter {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 0.75rem;
+  background: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.char-counter.normal {
+  color: #6c757d;
+}
+
+.char-counter.warning {
+  color: #ffc107;
+  background: #fff3cd;
+  border-color: #ffeaa7;
+}
+
+.char-counter.danger {
+  color: #dc3545;
+  background: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+/* Efectos de hover mejorados */
+.solicitud-form .form-group:hover .form-label {
+  color: #1B396A;
+}
+
+.solicitud-form .input-container:hover {
+  border-color: #1B396A;
+}
+
+/* Transiciones suaves para todos los elementos interactivos */
+.solicitud-form * {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mejoras de accesibilidad */
+.solicitud-form .form-input:focus-visible,
+.solicitud-form .form-textarea:focus-visible,
+.solicitud-form .form-select:focus-visible {
+  outline: 2px solid #1B396A;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .solicitud-form-card {
+    border-left: 4px solid #1B396A;
+    border: 2px solid #1B396A;
+  }
+  
+  .input-container {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .solicitud-form,
+  .input-container,
+  .alumno-preview,
+  .char-counter {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,26 @@
+/* Colores institucionales del Departamento de Desarrollo Académico */
+:root {
+    /* Colores principales */
+    --primary-color: #1B396A;
+    --secondary-color: #EFEFEF;
+    --background-color: #FFFFFF;
+    
+    /* Colores auxiliares */
+    --accent-color: #2A4B8D;
+    --text-color: #333333;
+    --text-light: #666666;
+    --border-color: #DDDDDD;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --error-color: #dc3545;
+    --info-color: #17a2b8;
+    
+    /* Sombras */
+    --shadow-light: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-medium: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-heavy: 0 8px 16px rgba(0,0,0,0.1);
+    
+    /* Bordes */
+    --border-radius: 8px;
+    --border-radius-sm: 4px;
+}

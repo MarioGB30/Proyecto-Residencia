@@ -1,0 +1,316 @@
+/* src/components/ListMaestrosTutoresComponent.css */
+
+/* --- Variables (Define aquí si no están globales) --- */
+:root {
+	--poppins: 'Poppins', sans-serif;
+	--lato: 'Lato', sans-serif;
+	--light: #F9F9F9;
+	--blue: #3C91E6;
+    --light-blue: #CFE8FF;
+	--grey: #eee;
+	--dark-grey: #AAAAAA;
+    --dark-grey-hover: #999; /* Para hover de botones secundarios */
+	--dark: #342E37;
+	--red: #DB504A;
+    --light-red: rgba(219, 80, 74, 0.1);
+	--yellow: #FFCE26;
+    --light-yellow: rgba(255, 206, 38, 0.15);
+	--orange: #FD7238;
+    --green: #198754; /* Verde Bootstrap para éxito */
+    --light-green: rgba(25, 135, 84, 0.15);
+    --teal: #20c997; /* Teal Bootstrap para info */
+    --light-teal: rgba(32, 201, 151, 0.1);
+    --cyan: #0dcaf0; /* Cyan Bootstrap */
+    --light-cyan: rgba(13, 202, 240, 0.1);
+}
+body.dark {
+	--light: #0C0C1E;
+	--grey: #161b22; /* Gris oscuro */
+    --dark-grey: #8b949e;
+    --dark-grey-hover: #a0a8b1;
+	--dark: #c9d1d9; /* Texto claro */
+    --light-blue: #1a2a4a;
+    --light-red: rgba(219, 80, 74, 0.25);
+    --light-yellow: rgba(255, 206, 38, 0.2);
+    --light-green: rgba(25, 135, 84, 0.2);
+    --light-teal: rgba(32, 201, 151, 0.2);
+    --light-cyan: rgba(13, 202, 240, 0.2);
+}
+/* Importa fuentes si no están globales */
+/* @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap'); */
+
+
+/* --- Contenedor Principal --- */
+.list-tutor-container { /* Nombre específico para esta vista */
+  padding: 36px 24px;
+  font-family: var(--poppins);
+  color: var(--dark);
+  background-color: var(--grey);
+  flex-grow: 1;
+  min-height: calc(100vh - 56px - 70px);
+}
+
+/* --- Encabezado --- */
+.list-tutor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.list-tutor-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.list-tutor-title i {
+    color: var(--blue);
+    font-size: 32px;
+}
+
+/* --- Botón "Nuevo Tutor" --- */
+.btn-add-tutor {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 36px;
+  background: var(--green); /* Usar verde para añadir tutor */
+  color: var(--light);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-family: var(--lato);
+}
+
+.btn-add-tutor:hover {
+  background-color: #157347; /* Verde más oscuro */
+  transform: translateY(-2px);
+}
+
+/* --- Contenedor de la Tabla (Tarjeta) --- */
+.data-table-container {
+  border-radius: 20px;
+  background: var(--light);
+  padding: 24px;
+  overflow-x: auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Tabla --- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--dark);
+}
+
+.data-table thead th {
+  padding: 12px 10px;
+  font-size: 12px; /* Cabeceras más pequeñas */
+  text-align: left;
+  border-bottom: 2px solid var(--grey);
+  color: var(--dark-grey);
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.5px; /* Espaciado ligero */
+}
+.data-table thead th i {
+    margin-right: 6px;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.data-table tbody td {
+  padding: 12px 10px; /* Menos padding vertical */
+  border-bottom: 1px solid var(--grey);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* Badges para especialidad y estado */
+.badge {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+.badge-especialidad {
+    background-color: var(--light-cyan);
+    color: #087990; /* Cyan oscuro */
+}
+body.dark .badge-especialidad {
+    color: var(--cyan); /* Cyan claro en dark */
+}
+.badge-status-tutor {
+    background-color: var(--light-green);
+    color: var(--green);
+}
+
+.data-table tbody tr:hover {
+  background: var(--grey);
+}
+
+/* --- Botones de Acción en Tabla --- */
+.action-buttons-tutor { /* Clase específica para evitar conflictos */
+    display: flex;
+    flex-wrap: wrap; /* Permitir envolver en pantallas pequeñas */
+    gap: 6px; /* Espacio reducido */
+    align-items: center;
+}
+
+.action-btn-tutor { /* Clase específica */
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; /* Centrar icono si no hay texto */
+  gap: 5px;
+  white-space: nowrap;
+  min-width: 30px; /* Ancho mínimo para botones solo con icono */
+  height: 30px;
+}
+.action-btn-tutor i {
+    font-size: 16px;
+    line-height: 1; /* Alinear icono */
+}
+.action-btn-tutor:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+/* Botón específico para descargar PDF (estética del PDF) */
+.btn-tutor-download {
+    background: linear-gradient(135deg, #DB504A 0%, #f37b73 100%);
+    color: #ffffff;
+    border: 1px solid rgba(219,80,74,0.24);
+    box-shadow: 0 8px 18px rgba(219,80,74,0.20);
+    font-weight: 600;
+    padding: 6px 12px;
+}
+.btn-tutor-download i {
+    font-size: 15px;
+    color: #ffffff;
+    margin-right: 6px;
+}
+.btn-pdf-icon {
+    width: 16px;
+    height: 16px;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+.btn-tutor-download .btn-label {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+.btn-tutor-download:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(219,80,74,0.28);
+    background: linear-gradient(135deg, #d5433d 0%, #ee6a62 100%);
+}
+.btn-tutor-download:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Botón icono pequeño (usado en modal header) */
+.btn-icon-small {
+    background: transparent;
+    border: none;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--red);
+    transition: background 0.15s ease, transform 0.12s ease;
+}
+.btn-icon-small:hover { background: rgba(0,0,0,0.04); transform: translateY(-1px); }
+
+/* Estado loading (agregar animación al icono) */
+.action-btn-tutor.loading i,
+.btn-icon-small.loading i {
+    visibility: hidden; /* ocultar icono cuando usamos spinner */
+}
+
+/* Indicador visual (pequeño) dentro del botón para cuando descarga */
+.action-btn-tutor.loading {
+    opacity: 0.9;
+}
+.action-btn-tutor.loading.btn-tutor-download {
+    background: linear-gradient(135deg, #c7423d 0%, #e66c63 100%);
+    box-shadow: none;
+}
+
+/* Spinner simple para botones */
+.btn-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.08);
+    border-top-color: var(--red);
+    animation: spin 0.9s linear infinite;
+}
+
+/* Estado disabled visual */
+.action-btn-tutor:disabled, .btn-icon-small:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Colores específicos para botones de tutor */
+.btn-tutor-edit { background-color: var(--yellow); color: var(--dark); }
+.btn-tutor-delete { background-color: var(--red); color: var(--light); }
+.btn-tutor-details { background-color: var(--blue); color: var(--light); opacity: 0.9; }
+.btn-tutor-details:hover { opacity: 1; }
+.btn-tutor-assign { background-color: var(--orange); color: var(--light); }
+.btn-tutor-view { background-color: var(--teal); color: var(--light); }
+
+/* --- Estado Vacío / Carga (Reutilizado) --- */
+.empty-state, .loading-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--dark-grey);
+    font-size: 16px;
+}
+.empty-state i, .loading-state i {
+    font-size: 48px; display: block; margin-bottom: 15px; color: var(--blue);
+}
+.loading-state i { animation: spin 1.5s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* --- Responsividad --- */
+@media screen and (max-width: 768px) {
+    .list-tutor-title { font-size: 26px; }
+}
+
+@media screen and (max-width: 576px) {
+  .list-tutor-container { padding: 24px 16px; }
+  .list-tutor-header { flex-direction: column; align-items: flex-start; }
+  .btn-add-tutor { width: 100%; justify-content: center; }
+  .data-table-container { padding: 15px; }
+   .data-table th, .data-table td { font-size: 13px; padding: 10px 8px; }
+   .action-buttons-tutor { justify-content: flex-start; } /* Alinear inicio */
+}

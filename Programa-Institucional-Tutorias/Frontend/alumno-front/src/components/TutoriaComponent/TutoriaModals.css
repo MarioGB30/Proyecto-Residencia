@@ -1,0 +1,233 @@
+/* TutoriaModals.css
+   Estilos aislados y reforzados para los modales usados en ListMaestrosTutoresComponent.
+   Este archivo se importa independientemente para evitar interferencias de stacking-context.
+*/
+
+:root{
+  --modal-backdrop-bg: rgba(0, 0, 0, 0.5);
+  --modal-surface: #ffffff;
+  --modal-radius: 12px;
+  --modal-shadow: 0 20px 40px rgba(10,20,40,0.16);
+}
+
+/* Evitar scroll del body cuando hay modal abierto */
+body.modal-open {
+  overflow: hidden !important;
+}
+
+/* Backup: resetear cualquier estilo heredado que pueda interferi */
+.modal-backdrop-custom,
+.modal-custom {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-clip: padding-box !important;
+}
+
+/* Backdrop: ocupa todo el viewport, fijo y siempre encima */
+.modal-backdrop-custom {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: var(--modal-backdrop-bg) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 2147483640 !important; /* Maximizar prioridad sobre cualquier stacking context */
+  opacity: 0;
+  transition: opacity 200ms ease-in-out;
+  pointer-events: none;
+}
+.modal-open .modal-backdrop-custom { opacity: 1; pointer-events: auto; }
+
+/* Contenedor modal: ocupa el viewport completo y centra el dialog */
+.modal-custom {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  z-index: 2147483641 !important; /* un punto por encima del backdrop */
+  pointer-events: auto !important;
+  background: transparent !important;
+}
+
+/* Dialog centrado y con entrada suave */
+.modal-custom .modal-dialog {
+  width: 100%;
+  max-width: 900px;
+  min-width: 300px;
+  margin: 0;
+  transform: translateY(8px);
+  transition: transform 180ms ease, opacity 180ms ease;
+  opacity: 0;
+  flex-shrink: 0;
+}
+.modal-open .modal-custom .modal-dialog { transform: translateY(0); opacity: 1; }
+
+.modal-custom .modal-content {
+  background: var(--modal-surface) !important;
+  border-radius: var(--modal-radius) !important;
+  box-shadow: var(--modal-shadow) !important;
+  border: 1px solid rgba(10,10,10,0.04) !important;
+  overflow: hidden !important;
+  color: #0b0b0b !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.modal-custom .modal-header,
+.modal-custom .modal-body,
+.modal-custom .modal-footer {
+  padding: 18px 22px !important;
+}
+
+.modal-custom .modal-title { font-size: 18px !important; font-weight: 700 !important; margin: 0; }
+
+.modal-custom .btn-close {
+  position: absolute !important;
+  right: 12px !important;
+  top: 12px !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  background: rgba(0,0,0,0.04) !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+.modal-custom .btn-close:hover { background: rgba(0,0,0,0.08) !important; transform: translateY(-1px) !important; }
+
+.modal-custom .modal-body { max-height: calc(80vh - 160px) !important; overflow-y: auto !important; }
+
+.modal-custom .modal-footer { display: flex !important; gap: 10px !important; justify-content: flex-end !important; align-items: center !important; }
+
+/* Botones de acción rápida (seleccionar/limpiar) */
+.modal-custom .btn-modal-secondary {
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  border: 1px solid #d1d5db !important;
+  background: #f9fafb !important;
+  color: #374151 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.modal-custom .btn-modal-secondary:hover:not(:disabled) {
+  background: #f3f4f6 !important;
+  border-color: #9ca3af !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05) !important;
+}
+
+.modal-custom .btn-modal-secondary:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  background: #f9fafb !important;
+}
+
+.modal-custom .btn-modal-primary {
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  border: none !important;
+  background: #1B396A !important;
+  color: white !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.modal-custom .btn-modal-primary:hover:not(:disabled) {
+  background: #152d54 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 8px rgba(27, 57, 106, 0.2) !important;
+}
+
+.modal-custom .btn-modal-primary:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  background: #1B396A !important;
+}
+
+.modal-custom .btn-modal-danger {
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  border: none !important;
+  background: #dc2626 !important;
+  color: white !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.modal-custom .btn-modal-danger:hover:not(:disabled) {
+  background: #b91c1c !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 8px rgba(220, 38, 38, 0.2) !important;
+}
+
+/* Inputs y tarjetas internas */
+.modal-custom .search-input { width: 100% !important; padding: 10px 12px !important; border-radius: 8px !important; border: 1px solid rgba(10,10,10,0.06) !important; }
+.modal-custom .alumno-card { border-radius: 8px !important; padding: 10px !important; cursor: pointer !important; transition: box-shadow 0.14s ease, transform 0.12s ease; }
+.modal-custom .alumno-card:hover { transform: translateY(-2px) !important; box-shadow: 0 10px 24px rgba(10,20,40,0.06) !important; }
+.modal-custom .alumno-card.selected { box-shadow: 0 0 0 4px rgba(59,130,246,0.10) !important; border-color: rgba(59,130,246,0.14) !important; }
+
+/* Tablas internas del modal (scoped) */
+.modal-custom .table { width: 100% !important; border-collapse: collapse !important; }
+.modal-custom .table th, .modal-custom .table td { padding: 11px 10px !important; border-top: 1px solid rgba(10,10,10,0.04) !important; }
+.modal-custom .table thead th { border-bottom: 2px solid rgba(10,10,10,0.05) !important; font-size: 13px !important; }
+.modal-custom .table tbody tr:hover { background-color: rgba(10,10,10,0.02) !important; }
+
+/* State utilities dentro de modal */
+.modal-custom .empty-state, .modal-custom .loading-state { text-align: center !important; padding: 32px 12px !important; }
+
+/* Mobile tweaks */
+@media screen and (max-width: 768px) {
+  .modal-custom .modal-dialog { max-width: 640px !important; }
+  .modal-custom .modal-body { max-height: 70vh !important; }
+}
+
+@media screen and (max-width: 480px) {
+  .modal-custom .modal-dialog { max-width: calc(100% - 18px) !important; margin: 8px auto !important; }
+}
+
+/* Badges para el campo 'estado' en tutorados */
+.badge-estado {
+  display: inline-block !important;
+  padding: 4px 8px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em !important;
+}
+.badge-estado--pendiente { background: #f59e0b !important; color: #111827 !important; }
+.badge-estado--liberado { background: #10b981 !important; color: #ffffff !important; }
+.badge-estado--no-liberado { background: #ef4444 !important; color: #ffffff !important; }
+.badge-estado--unknown { background: #6b7280 !important; color: #ffffff !important; }

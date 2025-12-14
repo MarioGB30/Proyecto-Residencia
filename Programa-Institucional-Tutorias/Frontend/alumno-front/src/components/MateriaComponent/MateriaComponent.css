@@ -1,0 +1,256 @@
+/* src/lista.css */
+
+/* ... (Estilos anteriores: variables, list-materia-container, data-table, modal, etc.) ... */
+
+
+/* --- Estilos para la Vista del Formulario (MateriaComponent) --- */
+
+/* Contenedor para centrar la tarjeta del formulario */
+.form-view-container {
+    display: flex;
+    flex-direction: column; /* Apilar título/botones y tarjeta */
+    align-items: center;
+    justify-content: flex-start; /* Alinear arriba */
+    padding-top: 40px; /* Espacio desde arriba */
+    padding-bottom: 40px;
+    min-height: calc(100vh - 56px); /* Ajustar si tienes navbar */
+    width: 100%;
+}
+
+/* Tarjeta que contiene el formulario */
+.form-card-container {
+    background: var(--light);
+    padding: 30px 40px; /* Más padding */
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada */
+    max-width: 650px; /* Ancho máximo de la tarjeta */
+    width: 100%; /* Ocupar ancho disponible hasta el máximo */
+    margin-top: 20px; /* Espacio bajo el título/botón volver */
+}
+body.dark .form-card-container {
+    background: #222;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Título del formulario */
+.form-card-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--dark);
+    text-align: center;
+    margin-bottom: 30px; /* Espacio debajo del título */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.form-card-title i {
+    color: var(--blue);
+    font-size: 28px;
+    margin-bottom: -3px; /* Ajuste vertical fino */
+}
+
+/* Grupo de campo (label + input + error) */
+.form-field-group {
+    margin-bottom: 25px; /* Espacio entre campos */
+    position: relative; /* Para posicionar iconos dentro del input si se quisiera */
+}
+
+/* Etiqueta del campo */
+.form-label {
+    display: block;
+    margin-bottom: 8px; /* Espacio entre label e input */
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--dark);
+    display: flex; /* Para alinear icono con texto */
+    align-items: center;
+    gap: 8px;
+}
+.form-label i {
+    color: var(--dark-grey);
+    font-size: 16px;
+}
+
+/* Input del formulario */
+.form-input {
+    display: block;
+    width: 100%;
+    padding: 12px 18px; /* Padding generoso */
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--dark);
+    background-color: var(--light);
+    background-clip: padding-box;
+    border: 1px solid var(--dark-grey);
+    appearance: none;
+    border-radius: 8px; /* Bordes redondeados estándar */
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+body.dark .form-input {
+    background-color: #333;
+    border-color: #555;
+    color: var(--light);
+}
+
+.form-input:focus {
+    color: var(--dark);
+    background-color: var(--light);
+    border-color: var(--blue);
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25); /* Sombra focus azul */
+}
+body.dark .form-input:focus {
+    background-color: #333;
+    color: var(--light);
+}
+
+
+/* Estilo Input Inválido (Error) */
+.form-input.is-invalid {
+    border-color: var(--red);
+    padding-right: calc(1.5em + .75rem); /* Espacio para icono de error (Bootstrap) */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(.375em + .1875rem) center;
+    background-size: calc(.75em + .375rem) calc(.75em + .375rem);
+}
+.form-input.is-invalid:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 0.25rem rgba(219, 80, 74, 0.25); /* Sombra focus roja */
+}
+
+/* Mensaje de error debajo del input */
+.invalid-field-feedback { /* Clase personalizada para el mensaje */
+    display: block; /* Asegura que se muestre */
+    width: 100%;
+    margin-top: .25rem;
+    font-size: .875em; /* 14px si base es 16px */
+    color: var(--red);
+}
+
+/* Contenedor para los botones de acción del formulario */
+.form-actions {
+    margin-top: 35px; /* Espacio sobre los botones */
+    display: flex;
+    gap: 15px; /* Espacio entre botones */
+    justify-content: flex-end; /* Alinear botones a la derecha */
+}
+
+/* Estilo base para botones del formulario */
+.form-btn {
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 120px; /* Ancho mínimo */
+}
+.form-btn i {
+    font-size: 16px;
+}
+
+/* Botón primario (Guardar/Actualizar) */
+.form-btn-primary {
+    background-color: var(--blue);
+    color: var(--light);
+    box-shadow: 0 2px 5px rgba(59, 130, 246, 0.3);
+}
+.form-btn-primary:hover {
+    background-color: #2a7acc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.4);
+}
+
+/* Botón secundario (Cancelar/Volver) */
+.form-btn-secondary {
+    background-color: var(--grey);
+    color: var(--dark-grey);
+    border: 1px solid var(--dark-grey);
+}
+body.dark .form-btn-secondary {
+     background-color: #333;
+     border-color: #555;
+     color: var(--dark-grey);
+}
+.form-btn-secondary:hover {
+    background-color: #e0e0e0;
+    border-color: #999;
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+body.dark .form-btn-secondary:hover {
+     background-color: #444;
+     border-color: #777;
+     color: var(--light);
+}
+
+/* Botón Volver (Header) - Opcional */
+.btn-back-to-list {
+    background: none;
+    border: none;
+    color: var(--dark-grey);
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    margin-bottom: 20px; /* Espacio antes de la tarjeta */
+    align-self: flex-start; /* Alinear a la izquierda dentro del contenedor flex */
+    margin-left: 5%; /* Ajustar margen si es necesario */
+}
+.btn-back-to-list:hover {
+    color: var(--blue);
+}
+.btn-back-to-list i {
+    font-size: 18px;
+}
+
+/* --- Ajustes Responsivos para el Formulario --- */
+@media screen and (max-width: 768px) {
+    .form-card-container {
+        max-width: 90%;
+        padding: 25px 30px;
+    }
+    .form-card-title {
+        font-size: 22px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .form-view-container {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    .form-card-container {
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .form-card-title {
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+     .form-label { font-size: 13px; }
+     .form-input { padding: 10px 15px; }
+     .form-actions {
+        flex-direction: column-reverse; /* Apilar botones */
+        margin-top: 25px;
+        gap: 12px;
+     }
+     .form-btn {
+        width: 100%; /* Botones ocupan todo el ancho */
+     }
+     .btn-back-to-list {
+         margin-left: 0; /* Sin margen extra en móvil */
+         align-self: center; /* Centrar botón volver */
+     }
+}

@@ -1,0 +1,252 @@
+/* components/carrera/AlumnosCarreraComponent.css */
+.carrera-detalles-container {
+    padding: 2rem;
+    background-color: var(--background-color);
+    min-height: 100vh;
+}
+
+.carrera-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    border-radius: var(--border-radius);
+    color: white;
+}
+
+.carrera-title {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.carrera-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.tabs-navigation {
+    display: flex;
+    background-color: var(--secondary-color);
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 1rem 2rem;
+    border: none;
+    background: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.tab-button.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: var(--shadow-light);
+}
+
+.tab-button:not(.active):hover {
+    background-color: #e0e0e0;
+}
+
+.tab-content {
+    background-color: var(--background-color);
+}
+
+.detalles-tab {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+.info-card, .actions-card {
+    background-color: var(--background-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.info-card h3, .actions-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item label {
+    font-weight: 600;
+    color: var(--text-color);
+    min-width: 150px;
+}
+
+.info-item span {
+    color: var(--text-light);
+}
+
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tab-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.tab-header h3 {
+    color: var(--primary-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.alumno-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.alumno-nombre {
+    font-weight: 500;
+}
+
+.numero-control {
+    font-family: 'Courier New', monospace;
+    background-color: var(--secondary-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--border-radius-sm);
+}
+
+.semestre-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.semestre-1 { background-color: #e3f2fd; color: #1976d2; }
+.semestre-2 { background-color: #e8f5e8; color: #388e3c; }
+.semestre-3 { background-color: #fff3e0; color: #f57c00; }
+.semestre-4 { background-color: #fce4ec; color: #c2185b; }
+.semestre-5 { background-color: #f3e5f5; color: #7b1fa2; }
+.semestre-6 { background-color: #e0f2f1; color: #00796b; }
+.semestre-7 { background-color: #fff8e1; color: #ff8f00; }
+.semestre-8 { background-color: #efebe9; color: #5d4037; }
+
+.telefono-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.telefono-link:hover {
+    text-decoration: underline;
+}
+
+.no-telefono {
+    color: var(--text-light);
+    font-style: italic;
+}
+
+.status-active {
+    background-color: #e8f5e8;
+    color: #388e3c;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.has-alumnos {
+    color: var(--success-color);
+}
+
+.no-alumnos {
+    color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .carrera-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .carrera-meta {
+        justify-content: center;
+    }
+    
+    .detalles-tab {
+        grid-template-columns: 1fr;
+    }
+    
+    .tabs-navigation {
+        flex-direction: column;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}

@@ -1,0 +1,22 @@
+.detalles-container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+  background: #f9fafc;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.detalles-container h2 {
+  color: #003366;
+  margin-bottom: 20px;
+}
+
+.detalles-container p {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.detalles-container strong {
+  color: #333;
+}

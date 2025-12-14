@@ -1,0 +1,67 @@
+.dictamen-detalle-container {
+  max-width: 800px;
+  margin: 30px auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 32px 24px;
+  box-shadow: 0 2px 16px rgba(27,57,106,0.08);
+}
+
+.dictamen-card, .recomendacion-card, .solicitud-card, .lineamientos-card {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border: 1px solid #e3e8ee;
+}
+
+.info-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+}
+
+.info-item {
+  min-width: 220px;
+  margin-bottom: 8px;
+}
+
+.section-toggle {
+  margin: 12px 0 0 0;
+}
+
+.btn-toggle {
+  background: #1b396a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-toggle:hover {
+  background: #27477a;
+}
+
+.loading-text, .error-text, .empty-state {
+  text-align: center;
+  margin: 40px 0;
+  color: #1b396a;
+  font-size: 1.1rem;
+}
+
+.lineamientos-list {
+  list-style: decimal inside;
+  padding-left: 16px;
+}
+
+.lineamiento-desc {
+  font-size: 0.98em;
+  color: #444;
+  margin-bottom: 8px;
+}

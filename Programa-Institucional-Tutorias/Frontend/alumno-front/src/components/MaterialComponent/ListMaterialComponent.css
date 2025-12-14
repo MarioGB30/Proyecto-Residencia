@@ -1,0 +1,89 @@
+:root {
+  --color-principal: #1b396a;
+  --color-secundario: #efefef;
+  --color-texto: #333;
+  --sombra: rgba(0, 0, 0, 0.08);
+}
+
+.list-material-container {
+  background-color: var(--color-secundario);
+  padding: 1.4rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(27,57,106,0.04);
+  max-width: 1100px;
+  margin: 1.6rem auto;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.list-material-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.list-material-title {
+  color: var(--color-principal);
+  font-weight: 700;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.btn-add-material {
+  margin-left: auto;
+  background: var(--color-principal);
+  color: #fff;
+  border: none;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-add-material:hover { background: #142a4f }
+
+.data-table-container {
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.4rem;
+  box-shadow: 0 6px 18px rgba(27,57,106,0.04);
+  overflow: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead th {
+  background: var(--color-principal);
+  color: #fff;
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  font-weight: 700;
+}
+
+.data-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #eee;
+  color: var(--color-texto);
+}
+
+.action-buttons { display:flex; gap:0.5rem }
+.action-btn { padding:0.32rem 0.6rem; border-radius:8px; border: none; cursor: pointer; font-weight:600 }
+.action-btn.btn-update { background:#0d6efd; color:#fff }
+.action-btn.btn-delete { background:#dc3545; color:#fff }
+.action-btn.btn-details { background:#6c757d; color:#fff }
+
+.action-btn:hover { transform: translateY(-1px); transition: transform 120ms ease }
+
+.no-results { text-align:center; padding:1rem; color:#666 }
+
+@media (max-width: 760px) {
+  .filters-container { flex-direction: column; align-items: stretch }
+  .filter-item select, .filter-item input { min-width: auto; width: 100% }
+  .btn-add-material { width: 100%; }
+}

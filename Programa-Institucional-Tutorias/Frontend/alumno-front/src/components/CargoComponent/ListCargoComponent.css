@@ -1,0 +1,208 @@
+/* src/components/cargo/ListCargoComponent.css */
+/* O añadir a src/styles/common-list.css usando clases genéricas */
+
+/* --- Contenedor Principal --- */
+/* Usa .list-container si es común */
+.list-cargo-container {
+  background-color: var(--color-secundario);
+  padding: 1.4rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(27,57,106,0.04);
+  max-width: 1100px;
+  margin: 1.6rem auto;
+  font-family: "Segoe UI", sans-serif;
+}
+  
+  /* --- Encabezado (Título y Botón) --- */
+  /* Usa .list-header si es común */
+  .list-cargo-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  /* Usa .list-title si es común */
+  .list-cargo-title {
+    color: var(--color-principal);
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  
+  /* Estilo común para icono de título */
+  .list-cargo-title i, .list-title i {
+      color: var(--blue);
+      font-size: 32px;
+  }
+  
+  /* --- Botón "Nuevo Cargo" --- */
+  /* Usa .btn-add si es común */
+  .btn-add-cargo {
+    margin-left: auto;
+    background: var(--color-principal);
+    color: #fff;
+    border: none;
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .btn-add-cargo:hover { background: #142a4f; transform: translateY(-2px); }
+  
+  /* --- Contenedor de la Tabla (Tarjeta) --- */
+  .data-table-container { /* Nombre común mantenido */
+    border-radius: 20px;
+    background: var(--light);
+    padding: 24px;
+    overflow-x: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  /* --- Tabla --- */
+  .data-table { /* Nombre común mantenido */
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--dark);
+  }
+  
+  .data-table thead th {
+    padding: 12px 10px;
+    font-size: 13px;
+    text-align: left;
+    border-bottom: 2px solid var(--grey);
+    color: var(--dark-grey);
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  
+  /* Iconos opcionales en cabeceras */
+  .data-table thead th i {
+      margin-right: 6px;
+      font-size: 14px;
+      vertical-align: middle;
+  }
+  
+  .data-table tbody td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--grey);
+    font-size: 14px;
+    vertical-align: middle;
+  }
+  
+  /* Estilo específico para la columna 'Descripción' (tercera columna aquí) */
+  .data-table td:nth-child(3) {
+      min-width: 250px; /* Ancho mínimo */
+      white-space: normal; /* Permitir multilínea */
+      line-height: 1.5;
+      color: var(--dark-grey); /* Diferenciar descripción */
+      font-size: 13px;
+  }
+  /* Estilo para Nombre del Cargo (segunda columna) */
+  .data-table td:nth-child(2) {
+      font-weight: 500; /* Resaltar nombre del cargo */
+  }
+  
+  
+  .data-table tbody tr:hover {
+    background: var(--grey);
+  }
+  
+  /* --- Botones de Acción --- */
+  .action-buttons { /* Nombre común mantenido */
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      align-items: center;
+  }
+  
+  .action-btn { /* Nombre común mantenido */
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .action-btn i {
+      font-size: 16px;
+  }
+  
+  .action-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.05);
+  }
+  
+  .btn-update { /* Nombre común mantenido */
+    background-color: var(--yellow);
+    color: var(--dark);
+  }
+  
+  .btn-delete { /* Nombre común mantenido */
+    background-color: var(--red);
+    color: var(--light);
+  }
+  
+  /* --- Estado Vacío / Carga --- */
+  /* Clases comunes mantenidas */
+  .empty-state, .loading-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--dark-grey);
+      font-size: 16px;
+  }
+  .empty-state i, .loading-state i {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 15px;
+      color: var(--blue);
+  }
+  .loading-state i {
+      animation: spin 1.5s linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* --- Responsividad --- */
+  @media screen and (max-width: 768px) {
+      /* Usa .list-title si es común */
+      .list-cargo-title {
+          font-size: 26px;
+      }
+  }
+  
+  @media screen and (max-width: 576px) {
+    /* Usa .list-container si es común */
+    .list-cargo-container {
+      padding: 24px 16px;
+    }
+    /* Usa .list-header si es común */
+    .list-cargo-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    /* Usa .btn-add si es común */
+    .btn-add-cargo {
+        width: 100%;
+        justify-content: center;
+    }
+    .data-table-container {
+      padding: 15px;
+    }
+     .data-table th, .data-table td {
+         font-size: 13px;
+         padding: 10px 8px;
+     }
+  }

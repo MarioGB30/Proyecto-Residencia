@@ -1,0 +1,507 @@
+/* Define color variables (adjust if needed) */
+:root {
+    --footer-bg: #0d1117; /* Dark background like GitHub's dark mode */
+    --footer-text: #c9d1d9; /* Light gray text */
+    --footer-text-secondary: #8b949e; /* Slightly dimmer gray */
+    --footer-link-hover: #f0f6fc; /* White/very light gray for hover */
+    --footer-accent: #3b82f6; /* Blue accent for dot, icons, underlines */
+    --footer-icon-bg: #21262d; /* Background for social icons */
+    --footer-border: #30363d; /* Border color for bottom */
+  }
+  
+  /* General body styling (optional, but helps) */
+  body {
+    background-color: #fff; /* Or your main page background */
+    color: #333;
+    /* Add other base styles if needed */
+  }
+  
+  .footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 4rem 1rem 2rem;
+    font-size: 14px;
+    line-height: 1.6;
+	box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .footer .container {
+    max-width: 1140px; /* Standard container width */
+    margin: 0 auto;
+    padding: 0 15px; /* Side padding for container */
+  }
+  
+  /* Logo Styling */
+  .footer .logo h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--footer-link-hover);
+    margin-bottom: 1rem;
+    display: inline-block;
+	transition: transform 0.3s ease;
+	cursor: default;
+  }
+  
+  .footer .logo:hover h2 {
+	transform: scale(1.05);
+  }
+  
+  .footer .logo span {
+    color: var(--footer-accent);
+	animation: pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.6; }
+  }
+  
+  /* About Text */
+  .footer .about-text {
+    color: var(--footer-text-secondary);
+    margin-bottom: 1.5rem;
+    max-width: 350px; /* Limit width of about text */
+  }
+
+  .footer-about p {
+    color: var(--footer-text-secondary);
+    margin-bottom: 1.5rem;
+    max-width: 380px;
+    line-height: 1.8;
+  }
+
+  /* PIT Features Badges */
+  .pit-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .feature-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: rgba(59, 130, 246, 0.1);
+    border-left: 3px solid var(--footer-accent);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  .feature-badge:hover {
+    background: rgba(59, 130, 246, 0.15);
+    transform: translateX(5px);
+  }
+
+  .feature-badge svg {
+    color: var(--footer-accent);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .feature-badge span {
+    color: var(--footer-link-hover);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  
+  /* Social Links */
+  .footer .social-links {
+    display: flex;
+    gap: 0.75rem; /* Space between icons */
+  }
+  
+  .footer .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--footer-icon-bg);
+    color: var(--footer-text);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .footer .social-links a:hover {
+    background-color: var(--footer-accent);
+    color: var(--footer-link-hover);
+	transform: translateY(-4px) scale(1.1);
+	box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+  }
+  
+  .footer .social-links a svg {
+    font-size: 16px; /* Icon size */
+  }
+  
+  /* Footer Columns Layout */
+  .footer-columns {
+    display: grid;
+    /* Adjust column template: Give more space to 'about' */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem 1.5rem; /* Row and column gap */
+    margin-bottom: 2.5rem; /* Space before contact section */
+  }
+  
+  /* Individual Column Styling (if needed) */
+  /* .footer-col { } */
+  
+  /* Footer Titles (Hızlı Bağlantılar, Kategoriler, İletişim) */
+  .footer-title {
+    font-size: 1.1rem; /* Slightly larger title */
+    font-weight: 600;
+    color: var(--footer-link-hover); /* Brighter white for titles */
+    margin-bottom: 1.5rem; /* Space below title */
+    position: relative;
+    padding-bottom: 0.5rem; /* Space for the underline */
+  }
+  
+  /* Underline for Titles */
+  .footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px; /* Short underline width */
+    height: 2px; /* Underline thickness */
+    background-color: var(--footer-accent);
+  }
+  
+  /* Footer Lists */
+  .footer-list, .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .footer-list li, .contact-list li {
+    margin-bottom: 0.75rem;
+  }
+  
+  .footer-list li:last-child, .contact-list li:last-child {
+    margin-bottom: 0;
+  }
+  
+  .footer-list a {
+    color: var(--footer-text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+  }
+  
+  .footer-list a i {
+    color: var(--footer-accent);
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+  }
+  
+  .footer-list a:hover {
+    color: var(--footer-link-hover);
+    transform: translateX(5px);
+  }
+
+  .footer-list a:hover i {
+    transform: scale(1.2);
+  }
+
+  /* Service Items with Icons */
+  .footer-categories .footer-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+  }
+
+  .footer-categories .footer-list li:hover {
+    transform: translateX(5px);
+  }
+
+  .service-icon {
+    color: var(--footer-accent);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .footer-categories .footer-list li:hover .service-icon {
+    transform: scale(1.2) rotate(5deg);
+  }
+
+  .footer-categories .footer-list span {
+    color: var(--footer-text-secondary);
+    transition: color 0.3s ease;
+  }
+
+  .footer-categories .footer-list li:hover span {
+    color: var(--footer-link-hover);
+  }
+  
+  /* Contact Section Specific Styling */
+  .footer-contact-section {
+    margin-bottom: 2.5rem; /* Space before bottom row */
+    /* Keep its title styling consistent */
+  }
+  
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--footer-text-secondary);
+	transition: all 0.3s ease;
+	cursor: default;
+	padding: 0.25rem 0;
+  }
+  
+  .contact-item:hover {
+	transform: translateX(5px);
+	color: var(--footer-link-hover);
+  }
+  
+  .contact-icon {
+    color: var(--footer-accent);
+    font-size: 18px;
+    flex-shrink: 0;
+	transition: transform 0.3s ease;
+  }
+  
+  .contact-item:hover .contact-icon {
+	transform: scale(1.2) rotate(5deg);
+  }
+  
+  /* Footer Bottom */
+  .footer-bottom {
+    border-top: 1px solid var(--footer-border);
+    padding-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: var(--footer-text-secondary);
+  }
+
+  .footer-bottom .copyright {
+    flex: 1;
+  }
+  
+  .footer-bottom-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom-links a {
+    color: var(--footer-text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .footer-bottom-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--footer-accent);
+    transition: width 0.3s ease;
+  }
+  
+  .footer-bottom-links a:hover {
+    color: var(--footer-link-hover);
+  }
+
+  .footer-bottom-links a:hover::after {
+    width: 100%;
+  }
+  
+  /* Back to Top Button */
+  .back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--footer-accent);
+    color: var(--footer-link-hover);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 20px;
+    z-index: 1000;
+    opacity: 1;
+    visibility: visible;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+  }
+  
+  .back-to-top:hover {
+    background-color: #2563eb;
+	transform: translateY(-5px) scale(1.1);
+	box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+  }
+  
+  .back-to-top:active {
+	transform: translateY(-3px) scale(1.05);
+  }
+  
+  
+  /* Basic Responsiveness */
+  @media (max-width: 768px) {
+    .footer-columns {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+  
+    .footer .about-text,
+    .footer-about p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .pit-features {
+      align-items: center;
+    }
+
+    .feature-badge {
+      max-width: 280px;
+    }
+  
+    .footer .social-links {
+      justify-content: center;
+    }
+  
+    .footer-title::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .footer-list a {
+      justify-content: center;
+    }
+
+    .footer-categories .footer-list li {
+      justify-content: center;
+    }
+  
+    .footer-contact-section {
+        text-align: center;
+    }
+  
+    .contact-item {
+        justify-content: center;
+    }
+  
+    .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .footer-bottom-links {
+        margin-top: 0.5rem;
+        justify-content: center;
+    }
+  }
+  
+  @media (max-width: 480px) {
+      .footer {
+          padding: 3rem 1rem 1.5rem;
+      }
+      .footer .logo h2 {
+          font-size: 1.8rem;
+      }
+      .footer-bottom-links a {
+          margin-left: 0.5rem;
+          margin-right: 0.5rem;
+      }
+      .back-to-top {
+          width: 35px;
+          height: 35px;
+          font-size: 16px;
+          bottom: 15px;
+          right: 15px;
+      }
+  }
+  
+/*
+.footer-basic {
+    width: 100%;
+    
+
+    background-color: #181818; /* Fondo oscuro 
+    color: #f1f1f1; /* Texto claro 
+    position: absolute;
+    bottom: 0;
+}
+
+.footer-basic .social {
+    text-align: center;
+    /*padding-bottom: 25px;
+}
+
+.footer-basic .social > a {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    display: inline-block;
+    text-align: center;
+    border-radius: 50%;
+    border: 1px solid #f1f1f1;
+    margin: 0 8px;
+    color: #f1f1f1;
+    opacity: 0.75;
+    transition: all 0.3s ease-in-out;
+}
+
+.footer-basic .social > a:hover {
+    opacity: 1;
+    background-color: #ff9800;
+    color: #181818;
+    border-color: #ff9800;
+}
+
+.footer-basic ul {
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.footer-basic li {
+    padding: 0 10px;
+}
+
+.footer-basic ul a {
+    color: #f1f1f1; /* Texto claro 
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.footer-basic ul a:hover {
+    opacity: 1;
+    color: #ff9800; /* Color resaltado al pasar el cursor 
+}
+
+.footer-basic .copyright {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 0;
+}
+*/

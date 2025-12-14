@@ -1,0 +1,599 @@
+/* src/components/Materia/MateriaDetalles.css */
+
+/* --- Variables (Copied from lista.css/HeaderComponent.css context) --- */
+:root {
+	--poppins: 'Poppins', sans-serif;
+	--lato: 'Lato', sans-serif;
+	--light: #F9F9F9;
+	--blue: #3C91E6;
+    --light-blue: #CFE8FF;
+	--grey: #eee;
+	--dark-grey: #AAAAAA;
+    --dark-grey-hover: #999; /* Para hover de botones secundarios */
+	--dark: #342E37;
+	--red: #DB504A;
+    --light-red: rgba(219, 80, 74, 0.1);
+	--yellow: #FFCE26;
+    --light-yellow: rgba(255, 206, 38, 0.15);
+	--orange: #FD7238;
+    --green: #198754; /* Verde Bootstrap para éxito */
+    --light-green: rgba(25, 135, 84, 0.15);
+    --teal: #20c997; /* Teal Bootstrap para info */
+    --light-teal: rgba(32, 201, 151, 0.1);
+    --cyan: #0dcaf0; /* Cyan Bootstrap */
+    --light-cyan: rgba(13, 202, 240, 0.1);
+}
+
+/* Optional: Define fonts if not loaded globally */
+/* @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap'); */
+
+/* --- Dark Mode (Optional) --- */
+body.dark {
+	--light: #1a1a1a;
+	--grey: #2a2a2a;
+    --dark-grey: #8b949e;
+    --dark-grey-hover: #a0a8b1;
+	--dark: #e0e0e0;
+    --light-blue: #1a2a4a;
+    --light-red: rgba(219, 80, 74, 0.25);
+    --light-yellow: rgba(255, 206, 38, 0.2);
+    --light-green: rgba(25, 135, 84, 0.2);
+    --light-teal: rgba(32, 201, 151, 0.2);
+    --light-cyan: rgba(13, 202, 240, 0.2);
+}
+body.dark .details-card-container { background: #222; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); }
+body.dark .details-card-header { background: #333; border-bottom: 1px solid #444; color: var(--light); }
+body.dark .details-card-body { color: var(--dark); }
+body.dark .info-list-item { border-bottom: 1px solid #444; }
+body.dark .info-list-item strong { color: var(--light-blue); }
+body.dark hr { border-top: 1px solid #444; }
+body.dark .data-table thead th { border-bottom: 2px solid #444; }
+body.dark .data-table tbody td { border-bottom: 1px solid #444; }
+body.dark .data-table tbody tr:hover { background: #333; }
+body.dark .badge.bg-info { background-color: var(--light-cyan) !important; color: var(--cyan) !important; }
+body.dark .badge.bg-success { background-color: var(--light-green) !important; color: var(--green) !important; }
+body.dark .badge.bg-secondary { background-color: var(--dark-grey-hover) !important; color: var(--light) !important; }
+body.dark .empty-state { background-color: #222; color: var(--dark-grey); }
+body.dark .modal-content { background-color: #2a2a2a; }
+body.dark .modal-header { background-color: #333; border-bottom-color: #444; }
+body.dark .modal-body { border-top: 1px solid #444; border-bottom: 1px solid #444; }
+body.dark .modal-footer { background-color: #222; }
+body.dark .list-group-item { background-color: #2a2a2a; border-color: #444; }
+body.dark .list-group-item:hover { background-color: #383838; }
+body.dark .list-group-item.active { background-color: var(--blue); border-color: var(--blue); }
+body.dark .form-control { background-color: #333; border-color: #555; color: var(--light); }
+
+/* --- General Container (Matches List View) --- */
+.details-view-container {
+  padding: 36px 24px;
+  font-family: var(--poppins), sans-serif;
+  color: var(--dark);
+  background-color: var(--grey); /* Use consistent background */
+  flex-grow: 1;
+  min-height: calc(100vh - 56px); /* Adjust if navbar height is different */
+}
+
+/* --- Header Section (Title and Back Button) --- */
+.details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--dark-grey);
+}
+
+.details-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.details-title i {
+    color: var(--blue);
+    font-size: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Reusing button style from form component */
+.btn-back-to-list {
+    background: none;
+    border: 1px solid var(--dark-grey); /* Add subtle border */
+    color: var(--dark-grey);
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 8px 15px; /* Add padding */
+    border-radius: 20px; /* Rounded */
+}
+.btn-back-to-list:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+    background-color: var(--light-blue);
+}
+body.dark .btn-back-to-list { border-color: #555; color: var(--dark-grey); }
+body.dark .btn-back-to-list:hover { color: var(--blue); border-color: var(--blue); background-color: rgba(59, 130, 246, 0.1); }
+.btn-back-to-list i {
+    font-size: 18px;
+}
+
+
+/* --- Main Details Card --- */
+.details-card-container {
+  background: var(--light);
+  padding: 25px 30px; /* Generous padding */
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px; /* Space below the card */
+}
+
+.details-card-header { /* Optional distinct header style for the card */
+    padding: 15px 25px;
+    margin: -25px -30px 25px -30px; /* Extend to edges */
+    border-bottom: 1px solid var(--grey);
+    background-color: var(--light-blue); /* Subtle header background */
+    border-radius: 15px 15px 0 0; /* Match card radius */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.details-card-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--blue); /* Header text color */
+}
+.details-card-header h2 i {
+    margin-right: 8px;
+    font-size: 24px;
+}
+
+.details-card-body {
+    /* Styles for the main content area if needed */
+    padding-top: 10px; /* Add space after header */
+}
+
+/* --- Section Headers within Card --- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--dark-grey); /* Dashed separator */
+}
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-title i {
+    color: var(--orange); /* Use a different color for section icons */
+    font-size: 22px;
+}
+
+/* --- Buttons for Adding/Assigning --- */
+/* Reusing form button styles */
+.details-action-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 120px;
+}
+.details-action-btn.btn-assign {
+    background-color: var(--green); /* Green for assign/add */
+    color: var(--light);
+    box-shadow: 0 2px 5px rgba(25, 135, 84, 0.3);
+}
+.details-action-btn.btn-assign:hover {
+    background-color: #157347;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(25, 135, 84, 0.4);
+}
+.details-action-btn.btn-inscribe {
+    background-color: var(--blue); /* Blue for inscribe */
+    color: var(--light);
+    box-shadow: 0 2px 5px rgba(59, 130, 246, 0.3);
+}
+.details-action-btn.btn-inscribe:hover {
+    background-color: #2a7acc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.4);
+}
+.details-action-btn i {
+    font-size: 16px;
+}
+
+
+/* --- Information List --- */
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0; /* Margin below list */
+}
+.info-list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--grey);
+    font-size: 15px;
+    gap: 15px; /* Gap between icon, label, value */
+}
+.info-list-item:last-child {
+    border-bottom: none;
+}
+.info-list-item i {
+    color: var(--blue); /* Icon color for info items */
+    font-size: 18px;
+    min-width: 20px; /* Ensure alignment */
+    text-align: center;
+}
+.info-list-item strong {
+    font-weight: 600;
+    color: var(--dark);
+    min-width: 100px; /* Adjust as needed */
+}
+.info-list-item span.text-muted { /* Style for 'No disponible' */
+    font-style: italic;
+    color: var(--dark-grey);
+}
+
+/* --- Data Table Styles (Copied/Adapted from lista.css) --- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--dark);
+  margin-top: 10px; /* Space above table */
+}
+
+.data-table thead th {
+  padding: 14px 12px;
+  font-size: 13px;
+  text-align: left;
+  border-bottom: 2px solid var(--blue);
+  color: var(--dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+.data-table thead th i {
+    margin-right: 8px;
+    font-size: 15px;
+    vertical-align: middle;
+    color: var(--blue);
+}
+
+.data-table tbody td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--grey);
+  font-size: 14px;
+  vertical-align: middle;
+}
+.data-table tbody tr:hover {
+  background: var(--light-blue);
+}
+
+/* Style specific cells */
+.data-table .clave-cell { font-family: 'Courier New', Courier, monospace; font-weight: 500; }
+.data-table .nombre-cell { font-weight: 500; }
+.data-table .email-cell { color: var(--dark-grey); font-size: 13px; }
+
+/* Badges (Using Bootstrap classes, ensure colors are okay or override) */
+.badge {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+/* Example overrides if needed */
+/* .badge.bg-info { background-color: var(--light-cyan) !important; color: #087990 !important; } */
+/* .badge.bg-success { background-color: var(--light-green) !important; color: var(--green) !important; } */
+/* .badge.bg-secondary { background-color: var(--grey) !important; color: var(--dark-grey) !important; } */
+
+/* Table Action Buttons (Copied/Adapted from lista.css) */
+.action-buttons-details { /* Specific class */
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center; /* Center button in cell */
+}
+
+.action-btn-details { /* Specific class */
+  padding: 0;
+  font-size: 12px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--light);
+}
+.action-btn-details i {
+    font-size: 16px;
+    line-height: 1;
+}
+.action-btn-details:hover {
+    opacity: 0.85;
+    transform: scale(1.1);
+}
+.btn-details-delete { background-color: var(--red); } /* Red for delete */
+
+/* --- Empty State (Copied/Adapted from lista.css) --- */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--dark-grey);
+    font-size: 16px;
+    background-color: var(--grey); /* Consistent background */
+    border-radius: 10px;
+    margin-top: 20px;
+    border: 1px dashed var(--dark-grey);
+}
+.empty-state i {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 15px;
+    color: var(--blue);
+    opacity: 0.7;
+}
+.empty-state p {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* --- Loading / Error / Not Found States --- */
+.loading-state-fullpage, .error-state-fullpage, .notfound-state-fullpage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 56px); /* Full height minus navbar */
+    font-family: var(--poppins), sans-serif;
+    color: var(--dark);
+    background-color: var(--grey);
+    text-align: center;
+    padding: 30px;
+}
+.loading-state-fullpage i, .error-state-fullpage i, .notfound-state-fullpage i {
+    font-size: 60px;
+    margin-bottom: 20px;
+    color: var(--blue);
+}
+.loading-state-fullpage i {
+    animation: spin 1.5s linear infinite;
+    color: var(--orange);
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.error-state-fullpage i, .notfound-state-fullpage i {
+    color: var(--red);
+}
+.loading-state-fullpage p, .error-state-fullpage p, .notfound-state-fullpage p {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--dark-grey);
+}
+
+/* --- Modal Styles (Assuming Bootstrap base is present for structure) --- */
+/* Override Bootstrap modal styles slightly for consistency */
+.modal-header {
+    background-color: var(--light-blue); /* Header background */
+    border-bottom: 1px solid var(--grey);
+    padding: 1rem 1.5rem;
+}
+.modal-title {
+    font-weight: 600;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.modal-title i {
+    font-size: 1.3em;
+}
+.modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    background-color: var(--light); /* Ensure light background */
+}
+.modal-body {
+    padding: 1.5rem;
+    color: var(--dark); /* Ensure text color */
+}
+.modal-footer {
+    background-color: var(--grey); /* Footer background */
+    border-top: 1px solid var(--dark-grey);
+    padding: 1rem 1.5rem;
+    border-radius: 0 0 15px 15px;
+}
+
+/* Style list group inside modal */
+.modal-body .list-group-item {
+     background-color: var(--light);
+     border: 1px solid var(--grey);
+     color: var(--dark);
+     margin-bottom: 5px; /* Spacing */
+     border-radius: 8px; /* Rounded items */
+     transition: all 0.2s ease;
+}
+.modal-body .list-group-item:hover {
+     background-color: var(--grey);
+     border-left: 4px solid var(--blue); /* Indicate hover */
+}
+.modal-body .list-group-item.active {
+     background-color: var(--blue);
+     border-color: var(--blue);
+     color: var(--light);
+     border-left: none;
+}
+.modal-body .list-group-item label { cursor: pointer; width: 100%; }
+.modal-body .list-group-item input[type="checkbox"] { margin-top: 0.1rem; } /* Adjust checkbox alignment */
+.modal-body .list-group-item small { color: var(--dark-grey); font-size: 12px; }
+
+/* Modal Buttons (using standard Bootstrap classes but maybe slight override) */
+.modal-footer .btn-secondary {
+    /* Use default Bootstrap or override slightly */
+    background-color: var(--dark-grey);
+    border-color: var(--dark-grey);
+    color: var(--light);
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 8px 20px;
+}
+.modal-footer .btn-secondary:hover {
+    background-color: var(--dark-grey-hover);
+    border-color: var(--dark-grey-hover);
+}
+.modal-footer .btn-primary {
+    /* Use default Bootstrap or override slightly */
+    background-color: var(--blue);
+    border-color: var(--blue);
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 8px 20px;
+}
+.modal-footer .btn-primary:hover {
+    background-color: #2a7acc;
+    border-color: #2a7acc;
+}
+.modal-footer .btn:disabled {
+    opacity: 0.6;
+}
+
+/* --- Responsiveness --- */
+@media screen and (max-width: 768px) {
+    .details-view-container { padding: 24px 16px; }
+    .details-title { font-size: 24px; }
+    .details-card-container { padding: 20px; }
+    .details-card-header { margin: -20px -20px 20px -20px; padding: 12px 20px; }
+    .details-card-header h2 { font-size: 20px; }
+    .section-title { font-size: 18px; }
+    .info-list-item { flex-wrap: wrap; } /* Allow wrapping for long content */
+    .info-list-item strong { min-width: 80px; }
+}
+
+@media screen and (max-width: 576px) {
+     .details-header { flex-direction: column; align-items: stretch; gap: 15px; }
+     .btn-back-to-list { align-self: center; }
+     .section-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+     .details-action-btn { width: 100%; justify-content: center; } /* Full width buttons */
+     .data-table thead { display: none; } /* Hide table head on small screens */
+     .data-table tbody tr { display: block; margin-bottom: 15px; border: 1px solid var(--grey); border-radius: 8px; padding: 10px; }
+     .data-table tbody td { display: flex; justify-content: space-between; padding: 8px 0; border: none; text-align: right; }
+     .data-table tbody td::before { /* Add labels */
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        margin-right: 10px;
+        color: var(--dark);
+     }
+     .data-table .action-buttons-details { justify-content: flex-end; } /* Align button to right */
+     .info-list-item strong { min-width: 70px; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* MateriaDetalles.css 
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+  }
+  
+  .modal-custom {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1051;
+    width: 100%;
+    max-width: 800px;
+  }
+  
+  .modal-backdrop-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo semitransparente 
+    z-index: 1040; /* Menor que el modal 
+    display: block; /* Asegúrate que esté visible 
+  }
+  
+  .modal-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex; /* Para centrar el contenido 
+    align-items: center; /* Centrado vertical 
+    justify-content: center; /* Centrado horizontal
+    z-index: 1050; /* Encima del backdrop
+    overflow-x: hidden;
+    overflow-y: auto; /* Permitir scroll si el contenido es largo 
+    pointer-events: none; /* Para poder hacer clic en el backdrop 
+  }
+  
+  .modal-custom .modal-dialog {
+      pointer-events: all; /* Habilitar clics dentro del modal 
+      margin: 1.75rem auto; /* Margen por defecto de Bootstrap 
+      max-width: 800px; /* Ajusta el ancho máximo si usas modal-lg 
+  }
+  
+  /* Si no usas el backdrop personalizado, puedes ocultar el div del backdrop 
+  /* .modal-backdrop-custom { display: none; } */
+  
+  /* Asegúrate de que el contenido del modal sea visible 
+   .modal-custom .modal-content {
+     display: block; /* O flex, grid, etc. según tu layout interno 
+     visibility: visible;
+     opacity: 1;
+   }
+*/

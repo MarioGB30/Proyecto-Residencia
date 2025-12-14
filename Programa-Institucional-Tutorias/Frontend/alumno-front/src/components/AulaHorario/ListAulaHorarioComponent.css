@@ -1,0 +1,176 @@
+/* Animación de aparición */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slot-maestro { font-size: 12px; color: #2b3b52; margin-top: 6px; }
+.badge-ocupado { background: #ffeedd; color: #a65a00; padding: 4px 8px; border-radius: 8px; font-weight: 600; }
+
+.table-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.6s ease;
+}
+
+.table-container h2 {
+  color: #2c3e50;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.8rem;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.table th {
+  background-color: #f5f7fa;
+  color: #34495e;
+  font-weight: 600;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f0f8ff;
+}
+
+/* Botones de acción */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.btn-edit,
+.btn-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: none;
+}
+
+.btn-edit {
+  background-color: #3498db;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #5dade2;
+  transform: scale(1.08);
+}
+
+.btn-delete {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #ff6b6b;
+  transform: scale(1.08);
+}
+
+.btn-add {
+  background-color: #1b396a;
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 1rem;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.btn-add:hover {
+  background-color: #16315b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(27, 57, 106, 0.3);
+}
+
+
+/* Iconos dentro de los botones */
+.btn-edit svg,
+.btn-delete svg {
+  margin-right: 0.3rem;
+  font-size: 1rem;
+}
+.btn-edit svg {
+  color: #ecf0f1;
+}
+.btn-delete svg {
+  color: #ecf0f1;
+}
+.btn-edit svg:hover {
+  color: #d4e6f1;
+}
+.btn-delete svg:hover {
+  color: #f9b3b3;
+}
+.btn-edit:focus,
+.btn-delete:focus {
+    outline: none;
+}
+
+/* --- Nueva vista por días (Lunes - Sábado) --- */
+.days-table-wrapper { overflow-x: auto; margin-top: 1rem; }
+.days-table { width: 100%; border-collapse: collapse; }
+.days-table thead th { background: linear-gradient(90deg, #f5f7fa, #eef6ff); color: #1b396a; padding: 12px; border-bottom: 2px solid #e6eef9; text-align: center; font-weight: 700; }
+.days-table tbody td { vertical-align: top; padding: 10px; border-bottom: 1px solid #f1f6fb; min-width: 160px; }
+.day-cell { min-height: 56px; }
+
+.slot { background: #fbfdff; border: 1px solid rgba(27,57,106,0.06); padding: 10px; border-radius: 10px; display:flex; flex-direction:column; gap:6px; }
+.slot-available { border-left: 4px solid var(--green); box-shadow: 0 4px 12px rgba(25,135,84,0.06); }
+.slot-unavailable { border-left: 4px solid var(--red); opacity: 0.9; background: #fff7f6; }
+.slot-time { font-weight: 700; color: #16315b; font-size: 13px; }
+.slot-aula { font-size: 12px; color: #51607a; }
+.slot-actions { display:flex; gap:6px; align-self:flex-end; margin-top:6px; }
+.btn-edit-small, .btn-delete-small { width:28px; height:28px; border-radius:6px; border:none; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
+.btn-edit-small { background: var(--blue); color: #fff; }
+.btn-delete-small { background: var(--red); color: #fff; }
+.btn-edit-small:hover { transform: scale(1.06); }
+.btn-delete-small:hover { transform: scale(1.06); }
+
+/* Responsive: apilar en móviles */
+@media screen and (max-width: 800px) {
+  .days-table thead { display: none; }
+  .days-table, .days-table tbody, .days-table tr, .days-table td { display: block; width: 100%; }
+  .days-table tr { margin-bottom: 12px; }
+  .day-cell { padding: 8px 10px; }
+  .slot-actions { position: static; flex-direction: row; margin-top: 6px; }
+}

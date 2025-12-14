@@ -1,0 +1,148 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-in;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  min-width: 320px;
+  max-width: 450px;
+  animation: slideUp 0.3s ease-out;
+  height: auto !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px 12px 0 0;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.modal-header i {
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.modal-icon-success {
+  color: #10b981;
+}
+
+.modal-icon-error {
+  color: #ef4444;
+}
+
+.modal-icon-warning {
+  color: #f59e0b;
+}
+
+.modal-icon-confirm {
+  color: #3b82f6;
+}
+
+.modal-icon-info {
+  color: #6366f1;
+}
+
+.modal-body {
+  padding: 18px 22px;
+}
+
+.modal-body p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.modal-footer {
+  padding: 14px 22px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+}
+
+.modal-footer .btn {
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-footer .btn-primary {
+  background: #1B396A;
+  color: white;
+}
+
+.modal-footer .btn-primary:hover {
+  background: #152d54;
+}
+
+.modal-footer .btn-secondary {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.modal-footer .btn-secondary:hover {
+  background: #d1d5db;
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    min-width: 85%;
+    max-width: 85%;
+    margin: 0 auto;
+  }
+}

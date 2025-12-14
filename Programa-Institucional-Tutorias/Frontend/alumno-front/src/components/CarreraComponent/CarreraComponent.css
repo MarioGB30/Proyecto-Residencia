@@ -1,0 +1,291 @@
+/* ============================================
+   CARRERA FORM WRAPPER & CONTAINER
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.carrera-form-wrapper {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999 !important;
+  animation: fadeIn 0.2s ease;
+  padding: 1rem;
+}
+
+.carrera-form-container {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: slideDown 0.3s ease;
+}
+
+/* ============================================
+   FORM HEADER
+   ============================================ */
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, #f8fafb 0%, #fbfcfd 100%);
+}
+
+.form-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #1b2636;
+  font-weight: 700;
+}
+
+.form-header p.eyebrow {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+}
+
+.btn-close-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+
+.btn-close-modal:hover {
+  background: #e2e8f0;
+  color: #1b2636;
+}
+
+/* ============================================
+   FORM CONTENT
+   ============================================ */
+
+form {
+  padding: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #1b2636;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+  color: #1b2636;
+  background-color: white;
+  transition: all 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #a0aec0;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #1b396a;
+  box-shadow: 0 0 0 3px rgba(27, 57, 106, 0.1);
+  background-color: #fbfdff;
+}
+
+/* ============================================
+   BUTTON CONTAINER
+   ============================================ */
+
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Poppins', 'Inter', 'Segoe UI', sans-serif;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1b396a 0%, #2d5a8c 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(27, 57, 106, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(27, 57, 106, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #dfe6ef;
+}
+
+.btn-ghost:hover {
+  background: #e2e8f0;
+  color: #1b2636;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .carrera-form-container {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .form-header {
+    padding: 1.25rem;
+  }
+
+  .form-header h2 {
+    font-size: 1.1rem;
+  }
+
+  form {
+    padding: 1.25rem;
+  }
+
+  .button-container {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .carrera-form-wrapper {
+    align-items: flex-end;
+  }
+
+  .carrera-form-container {
+    width: 100%;
+    max-height: 100vh;
+    border-radius: 16px 16px 0 0;
+    max-height: calc(100vh - 20px);
+  }
+
+  .form-header {
+    padding: 1rem;
+  }
+
+  .form-header h2 {
+    font-size: 1rem;
+  }
+
+  .form-header p.eyebrow {
+    font-size: 0.75rem;
+  }
+
+  form {
+    padding: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .button-container {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .btn-close-modal {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,262 @@
+/* src/components/ListMaestroComponent.css */
+
+/* --- Variables globales (unificadas con ListAlumnoComponent.css) --- */
+:root {
+  --color-principal: #1b396a;
+  --color-secundario: #efefef;
+  --color-texto: #333;
+  --sombra: rgba(0, 0, 0, 0.08);
+
+  /* variables de compatibilidad (usadas por este CSS) */
+  --poppins: 'Poppins', sans-serif;
+  --lato: 'Lato', sans-serif;
+  --light: #ffffff; /* fondo de tarjetas/tablas */
+  --blue: var(--color-principal);
+  --light-blue: #CFE8FF;
+  --grey: #eee;
+  --dark-grey: #666;
+  --dark: var(--color-texto);
+  --red: #dc3545;
+  --yellow: #FFCE26;
+}
+body.dark {
+  --light: #0C0C1E;
+  --grey: #060714;
+  --dark: #FBFBFB;
+  --light-blue: #1a2a4a;
+  --dark-grey: #555;
+}
+
+/* --- Contenedor Principal --- */
+.list-maestro-container {
+    padding: 36px 24px;
+    font-family: var(--poppins);
+    color: var(--dark);
+    background-color: var(--grey);
+    flex-grow: 1;
+    min-height: calc(100vh - 56px - 70px); /* Ajustar si footer/navbar difieren */
+  }
+  
+  /* --- Encabezado (Título y Botón) --- */
+  .list-maestro-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .list-maestro-title {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .list-maestro-title i {
+      color: var(--blue);
+      font-size: 32px;
+  }
+  
+  /* --- Botón "Nuevo Maestro" --- */
+  .btn-add-maestro {
+    margin-left: auto;
+    background-color: #142a4f;
+    color: var(--light);
+    border: none;
+    padding: 0.45rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-family: var(--lato);
+  }
+  
+  .btn-add-maestro:hover {
+    
+    background: var(--blue);
+    transform: translateY(-2px);
+  }
+  
+  /* --- Contenedor de la Tabla (Tarjeta) --- */
+  .data-table-container {
+    border-radius: 20px;
+    background: var(--light);
+    padding: 24px;
+    overflow-x: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+  }
+  
+  /* --- Tabla --- */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--dark);
+  }
+  
+  .data-table thead th {
+    padding: 12px 10px;
+    font-size: 13px;
+    text-align: left;
+    border-bottom: 2px solid var(--grey);
+    color: var(--dark-grey);
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  
+  /* Iconos opcionales en cabeceras */
+  .data-table thead th i {
+      margin-right: 6px;
+      font-size: 14px;
+      vertical-align: middle;
+  }
+  
+  .data-table tbody td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--grey);
+    font-size: 14px;
+    vertical-align: middle;
+  }
+  
+  /* Estilos para "Es Tutor" */
+  .status-badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+  }
+  .status-badge.tutor-yes {
+      background-color: rgba(54, 162, 235, 0.2); /* Azul claro fondo */
+      color: var(--blue);
+  }
+  .status-badge.tutor-no {
+      background-color: rgba(255, 99, 132, 0.2); /* Rojo claro fondo */
+      color: var(--red);
+  }
+  
+  .data-table tbody tr:hover {
+    background: var(--grey);
+  }
+  
+  /* --- Botones de Acción --- */
+  .action-buttons {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      align-items: center;
+  }
+  
+  .action-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .action-btn i {
+      font-size: 15px;
+  }
+  
+  .action-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.05);
+  }
+  
+  .btn-update {
+    background-color: var(--yellow);
+    color: var(--dark);
+  }
+  
+  .btn-delete {
+    background-color: var(--red);
+    color: var(--light);
+  }
+  
+  .btn-details {
+      background-color: var(--blue);
+      color: var(--light);
+      opacity: 0.8;
+  }
+  .btn-details:hover {
+      opacity: 1;
+  }
+  
+  /* --- Botón Extra "Ver Tutores" --- */
+  .btn-view-tutors {
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--blue);
+    background-color: transparent;
+    color: var(--blue);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-view-tutors:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  /* --- Estado Vacío / Carga --- */
+  .empty-state, .loading-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--dark-grey);
+      font-size: 16px;
+  }
+  .empty-state i, .loading-state i {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 15px;
+      color: var(--blue);
+  }
+  .loading-state i {
+      animation: spin 1.5s linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* --- Responsividad --- */
+  @media screen and (max-width: 768px) {
+      .list-maestro-title { font-size: 26px; }
+      .action-buttons { gap: 5px; }
+      .action-btn { padding: 5px 10px; }
+  }
+  
+  @media screen and (max-width: 576px) {
+    .list-maestro-container { padding: 24px 16px; }
+    .list-maestro-header { flex-direction: column; align-items: flex-start; }
+    .btn-add-maestro { width: 100%; justify-content: center; }
+    .data-table-container { padding: 15px; }
+     .data-table th, .data-table td { font-size: 13px; padding: 10px 8px; }
+     /* Ajustes para que botones no desborden tanto en móvil */
+     .data-table td:last-child { /* Columna de acciones */
+         min-width: 200px; /* Ancho mínimo para acomodar 3 botones */
+     }
+     .action-buttons { flex-wrap: wrap; } /* Permitir envolver si aún no caben */
+     .btn-view-tutors { width: 100%; justify-content: center; margin-top: 10px;}
+  }

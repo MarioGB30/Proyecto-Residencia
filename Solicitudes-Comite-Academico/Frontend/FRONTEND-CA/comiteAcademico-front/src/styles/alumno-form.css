@@ -1,0 +1,303 @@
+/* ===== ESTILOS ESPECÍFICOS PARA FORMULARIO DE ALUMNOS ===== */
+.alumno-form {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Mejoras específicas para campos de alumno */
+.alumno-form .form-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.alumno-form .form-input[type="number"]::-webkit-outer-spin-button,
+.alumno-form .form-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Estilos para campos de contacto */
+.input-container:has(input[type="tel"]) {
+  border-color: #17a2b8;
+}
+
+.input-container:has(input[type="tel"]):focus-within {
+  border-color: #138496;
+  box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.1);
+}
+
+/* Estilos para campos de email */
+.input-container:has(input[type="email"]) {
+  border-color: #6f42c1;
+}
+
+.input-container:has(input[type="email"]):focus-within {
+  border-color: #5a2d91;
+  box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.1);
+}
+
+/* Estilos para campos de contraseña */
+.input-container:has(input[type="password"]) {
+  border-color: #e83e8c;
+}
+
+.input-container:has(input[type="password"]):focus-within {
+  border-color: #d91a72;
+  box-shadow: 0 0 0 3px rgba(232, 62, 140, 0.1);
+}
+
+/* Indicadores de fortaleza de contraseña */
+.password-strength {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.password-strength.weak {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.password-strength.medium {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.password-strength.strong {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* Estilos para select de carrera mejorado */
+.carrera-select-container {
+  position: relative;
+}
+
+.carrera-select-container::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Efectos de hover mejorados para secciones */
+.form-section {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.form-section:hover {
+  background: linear-gradient(90deg, #f8f9fa 0%, transparent 50%, #f8f9fa 100%);
+}
+
+.form-section:hover .section-header {
+  border-bottom-color: #1B396A;
+}
+
+/* Badge para campos opcionales */
+.optional-badge {
+  background: #6c757d;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  margin-left: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Tooltips informativos */
+.form-group {
+  position: relative;
+}
+
+.info-tooltip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #17a2b8;
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  cursor: help;
+  transition: all 0.3s ease;
+}
+
+.info-tooltip:hover {
+  background: #138496;
+  transform: scale(1.1);
+}
+
+/* Estados de validación en tiempo real */
+.validation-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}
+
+.validation-feedback.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.validation-feedback.valid {
+  color: #28a745;
+}
+
+.validation-feedback.invalid {
+  color: #dc3545;
+}
+
+/* Animación de éxito al guardar */
+@keyframes successPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+  }
+}
+
+.form-success {
+  animation: successPulse 2s infinite;
+}
+
+/* Modo de edición diferenciado */
+.form-card.editing {
+  border-left: 4px solid #ffc107;
+}
+
+.form-card.creating {
+  border-left: 4px solid #28a745;
+}
+
+/* Responsive específico para alumno */
+@media (max-width: 640px) {
+  .alumno-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-section:hover {
+    background: transparent;
+  }
+}
+
+/* Efectos de focus mejorados */
+.form-input:focus {
+  background: linear-gradient(90deg, #ffffff 0%, #f8f9fa 50%, #ffffff 100%);
+}
+
+/* Loading states mejorados */
+.btn:disabled .loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Transiciones suaves para todos los elementos interactivos */
+.form-input,
+.form-select,
+.btn,
+.form-section {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mejoras de accesibilidad */
+.form-input:focus-visible {
+  outline: 2px solid #1B396A;
+  outline-offset: 2px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #1B396A;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .form-card {
+    border: 2px solid #1B396A;
+  }
+  
+  .input-container {
+    border-width: 2px;
+  }
+  
+  .btn {
+    border: 2px solid;
+  }
+  
+  .btn-primary {
+    border-color: #1B396A;
+  }
+  
+  .btn-secondary {
+    border-color: #495057;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .form-card,
+  .btn,
+  .form-input,
+  .form-section,
+  .validation-feedback {
+    animation: none;
+    transition: none;
+  }
+  
+  .loading-spinner {
+    animation-duration: 2s;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+/*
+.input-container {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  pointer-events: none;
+}
+
+.form-input, .form-select, .form-textarea {
+  padding-left: 38px; /* Espacio para el icono *
+}
+*/

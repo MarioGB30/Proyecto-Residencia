@@ -1,0 +1,613 @@
+/* src/components/HeaderComponent.css */
+/* src/components/HeaderComponent.css */
+
+/* ... (Estilos anteriores como :root, etc.) ... */
+
+/* SIDEBAR STYLES - Modernizado */
+#sidebar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 220px; /* Default width */
+	height: 100%;
+	background: var(--light);
+	z-index: 2000;
+	font-family: var(--lato);
+	transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+	overflow-x: hidden;
+	scrollbar-width: none; /* Firefox */
+	box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+#sidebar::-webkit-scrollbar { /* Chrome/Safari */
+	display: none;
+}
+#sidebar.hide {
+	width: 60px;
+	box-shadow: 1px 0 5px rgba(0, 0, 0, 0.03);
+}
+#sidebar .brand {
+	font-size: 24px;
+	font-weight: 700;
+	height: 56px;
+	display: flex;
+	align-items: center;
+	color: var(--blue);
+	position: sticky;
+	top: 0;
+	left: 0;
+	background: var(--light);
+	z-index: 500;
+	padding-bottom: 20px;
+    padding-left: 10px;
+	box-sizing: content-box;
+    text-decoration: none;
+	transition: all 0.3s ease;
+}
+#sidebar .brand:hover {
+	transform: translateX(2px);
+}
+#sidebar .brand .bx {
+	min-width: 40px;
+    max-width: 40px;
+	display: flex;
+	justify-content: center;
+    margin-right: 10px;
+	transition: transform 0.3s ease;
+}
+#sidebar .brand:hover .bx {
+	transform: scale(1.1) rotate(5deg);
+}
+#sidebar.hide .brand .text {
+	display: none;
+}
+
+#sidebar .side-menu {
+	width: 100%;
+	margin-top: 10px; /* Reduced top margin */
+    padding: 0;
+    position: relative; /* Needed for bottom menu positioning */
+    flex-grow: 1; /* Allow top menu to take available space */
+    display: flex;
+    flex-direction: column;
+}
+
+#sidebar .side-menu.top {
+    flex-grow: 1; /* Takes up space pushing bottom down */
+}
+
+#sidebar .side-menu li {
+	height: 48px;
+	background: transparent; /* LI is transparent */
+	margin-left: 6px;
+	/* REMOVED border-radius from LI */
+	padding: 4px;
+    margin-bottom: 2px; /* Small gap between items */
+    overflow: hidden; /* Prevent text overflow */
+    list-style: none; /* Ensure no list bullets */
+}
+
+/* Styles for the LINK (<a> rendered by NavLink) - Modernizado */
+#sidebar .side-menu li a {
+	width: 100%;
+	height: 100%;
+	background: var(--light);
+	display: flex;
+	align-items: center;
+	border-radius: 40px;
+	font-size: 16px;
+	color: var(--dark);
+	white-space: nowrap;
+	overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+	box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+/* Styles for the ACTIVE LINK (a.active) - Modernizado */
+#sidebar .side-menu li a.active {
+	background: var(--grey);
+	color: var(--blue);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	font-weight: 600;
+}
+
+/* Fancy curve effects for ACTIVE LINK (a.active) */
+/* NOTE: Offsets might need slight adjustment */
+#sidebar .side-menu li a.active::before {
+	content: '';
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	top: -40px; /* Relative to the link's top edge */
+	right: 0;   /* Relative to the link's right edge */
+	box-shadow: 20px 20px 0 var(--grey); /* Use active background color */
+	z-index: -1; /* Behind the link */
+    /* background-color: transparent; */ /* Helps visualize positioning */
+}
+#sidebar .side-menu li a.active::after {
+	content: '';
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	bottom: -40px; /* Relative to the link's bottom edge */
+	right: 0;    /* Relative to the link's right edge */
+	box-shadow: 20px -20px 0 var(--grey); /* Use active background color */
+	z-index: -1; /* Behind the link */
+    /* background-color: transparent; */ /* Helps visualize positioning */
+}
+
+/* Style when sidebar is hidden */
+#sidebar.hide .side-menu li a {
+	width: calc(48px - (4px * 2)); /* Calculate width for icon */
+    justify-content: center;
+}
+#sidebar.hide .side-menu li a .text {
+    display: none;
+}
+#sidebar.hide .side-menu li a .bx {
+    margin-right: 0; /* No margin when text is hidden */
+}
+/* Hide curves when sidebar is hidden */
+#sidebar.hide .side-menu li a.active::before,
+#sidebar.hide .side-menu li a.active::after {
+    display: none;
+}
+
+
+#sidebar .side-menu li a.logout {
+	color: var(--red);
+}
+#sidebar .side-menu.top li a:not(.active):hover {
+	color: var(--blue);
+	background: rgba(59, 130, 246, 0.05);
+	transform: translateX(4px);
+	box-shadow: 0 2px 6px rgba(59, 130, 246, 0.1);
+}
+
+#sidebar .side-menu li a .bx {
+	min-width: calc(60px - ((4px + 6px) * 2)); /* Consistent icon spacing */
+    max-width: calc(60px - ((4px + 6px) * 2));
+	display: flex;
+	justify-content: center;
+    margin-right: 10px; /* Space between icon and text */
+    transition: margin 0.3s ease;
+}
+
+/* Position bottom menu items correctly */
+#sidebar .side-menu.bottom {
+    margin-top: auto; /* Push to bottom */
+    padding-bottom: 20px; /* Space at the very bottom */
+}
+
+/* --- (Rest of NAVBAR STYLES remain the same) --- */
+/* ... */
+
+/* --- NAVBAR STYLES - Modernizado --- */
+nav {
+	height: 56px;
+	background: var(--light);
+	padding: 0 24px;
+	display: flex;
+	align-items: center;
+	grid-gap: 24px;
+	font-family: var(--lato);
+	position: sticky;
+	top: 0;
+	left: 0;
+	z-index: 1000;
+    width: 100%;
+    border-bottom: 1px solid var(--grey);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+	backdrop-filter: blur(10px);
+}
+/* Fancy curve effect - might need adjustment based on layout */
+nav::before {
+	content: '';
+	position: absolute;
+	width: 40px;
+	height: 40px;
+	bottom: -40px;
+	left: 0;
+	border-radius: 50%;
+	box-shadow: -20px -20px 0 var(--light); /* Use background color */
+    display: none; /* Often looks weird, disable by default */
+}
+nav a {
+	color: var(--dark);
+}
+nav .bx.bx-menu {
+	cursor: pointer;
+	color: var(--dark);
+    margin-right: auto; /* Pushes other items to the right */
+}
+nav .nav-link {
+	font-size: 16px;
+	transition: .3s ease;
+    margin-right: 10px; /* Space before search */
+}
+nav .nav-link:hover {
+	color: var(--blue);
+}
+nav form {
+	max-width: 400px;
+	width: 100%;
+	margin-right: auto; /* Pushes theme/profile to the right */
+}
+nav form .form-input {
+	display: flex;
+	align-items: center;
+	height: 36px;
+}
+nav form .form-input input {
+	flex-grow: 1;
+	padding: 0 16px;
+	height: 100%;
+	border: none;
+	background: var(--grey);
+	border-radius: 36px 0 0 36px;
+	outline: none;
+	width: 100%;
+	color: var(--dark);
+}
+nav form .form-input button {
+	width: 36px;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: var(--blue);
+	color: var(--light);
+	font-size: 18px;
+	border: none;
+	outline: none;
+	border-radius: 0 36px 36px 0;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+nav form .form-input button:hover {
+	background: #2563eb;
+	transform: scale(1.05);
+	box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+nav .notification {
+	font-size: 20px;
+	position: relative;
+}
+nav .notification .num {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--light);
+    background: var(--red);
+    color: var(--light);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Notification Dropdown - Modernizado */
+nav .notification-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: var(--light);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    width: 250px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1001;
+    font-family: var(--lato);
+    border: 1px solid var(--grey);
+	animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+nav .notification-menu.show {
+    display: block; /* Show when state is true */
+}
+
+nav .notification-menu ul {
+    list-style: none;
+    padding: 5px 0; /* Reduced padding */
+    margin: 0;
+}
+
+nav .notification-menu li {
+    padding: 10px 15px; /* Adjust padding */
+    border-bottom: 1px solid var(--grey);
+	color: var(--dark);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+nav .notification-menu li:last-child {
+    border-bottom: none;
+}
+
+nav .notification-menu li:hover {
+    background-color: var(--grey);
+	transform: translateX(4px);
+	border-left: 3px solid var(--blue);
+}
+
+/* Profile Dropdown - Modernizado */
+nav .profile {
+	transition: transform 0.3s ease;
+}
+nav .profile:hover {
+	transform: scale(1.05);
+}
+nav .profile img {
+	width: 36px;
+	height: 36px;
+	object-fit: cover;
+	border-radius: 50%;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	transition: box-shadow 0.3s ease;
+}
+nav .profile:hover img {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+nav .profile-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: var(--light);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    width: 180px;
+    z-index: 1001;
+    font-family: var(--lato);
+    border: 1px solid var(--grey);
+	animation: slideDown 0.3s ease-out;
+}
+nav .profile-menu.show {
+    display: block; /* Show when state is true */
+}
+
+nav .profile-menu ul {
+    list-style: none;
+    padding: 5px 0;
+    margin: 0;
+}
+
+nav .profile-menu li {
+    border-bottom: 1px solid var(--grey);
+}
+nav .profile-menu li:last-child {
+    border-bottom: none;
+}
+
+nav .profile-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--dark);
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+nav .profile-menu li a:hover {
+    background-color: var(--grey);
+	transform: translateX(4px);
+	border-left: 3px solid var(--blue);
+}
+
+/* Theme Switch Styles */
+nav .swith-lm {
+	background-color:  var(--grey);
+	border-radius: 50px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 3px;
+	position: relative;
+	height: 26px; /* Slightly larger */
+	width: 50px; /* Slightly larger */
+	transform: scale(1); /* Reset scale if not needed */
+    margin: 0 10px; /* Add some margin */
+}
+
+nav .swith-lm .ball {
+	background-color: var(--blue);
+	border-radius: 50%;
+	position: absolute;
+	top: 3px; /* Adjust position */
+	left: 3px; /* Adjust position */
+	height: 20px; /* Match inner height */
+	width: 20px;
+	transform: translateX(0px);
+	transition: transform 0.2s linear;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+nav .checkbox:checked + .swith-lm .ball {
+	transform: translateX(24px); /* Adjust translation */
+    background-color: var(--light-orange); /* Change color in dark mode */
+}
+
+nav .swith-lm .bxs-moon {
+	color: var(--yellow);
+    font-size: 14px; /* Adjust icon size */
+    margin-left: 3px;
+}
+
+nav .swith-lm .bx-sun {
+	color: var(--orange);
+    font-size: 14px; /* Adjust icon size */
+    margin-right: 3px;
+}
+
+
+/* --- Responsive Styles for Header --- */
+@media screen and (max-width: 768px) {
+    #sidebar {
+		width: 200px; /* Adjust sidebar width if needed */
+	}
+	#sidebar.hide {
+		width: 60px;
+	}
+	nav .nav-link {
+		display: none; /* Hide Categories link */
+	}
+     /* Adjust dropdown widths if needed */
+     nav .notification-menu { width: 220px; }
+     nav .profile-menu { width: 160px; }
+}
+
+@media screen and (max-width: 576px) {
+    /* Sidebar might overlay or push content differently, handled in App/index.css */
+	#sidebar {
+		/* Example: Make it overlay */
+		z-index: 2001;
+		width: 200px;
+        left: -200px; /* Hide off-screen */
+        transition: left 0.3s ease;
+	}
+    /* #sidebar:not(.hide) {
+        left: 0;
+    } */
+	/* #sidebar.hide {
+		width: 0; /* Or keep 60px if always visible icon bar */
+        /* left: 0; */
+	/* } */
+
+    nav form {
+        max-width: none;
+        width: auto; /* Allow it to shrink */
+        margin-right: 10px; /* Adjust spacing */
+    }
+	nav form .form-input input {
+		display: none; /* Hide input by default */
+	}
+    nav form .form-input {
+        justify-content: flex-end; /* Align button to right */
+    }
+	nav form .form-input button {
+		width: auto; /* Allow button to size naturally */
+		height: auto;
+		background: transparent;
+		border-radius: none;
+		color: var(--dark); /* Make icon visible */
+        font-size: 20px; /* Adjust icon size */
+        padding: 5px;
+	}
+
+	/* Styles for when search form is shown on mobile */
+	nav form.show {
+        position: absolute;
+        top: 10px; /* Adjust positioning */
+        left: 60px; /* Position after menu icon */
+        right: 150px; /* Leave space for other icons */
+        width: auto;
+        max-width: none;
+        background: var(--light);
+        padding: 5px;
+        border-radius: 36px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        z-index: 1002; /* Above other nav items */
+    }
+	nav form.show .form-input input {
+		display: block;
+		width: 100%;
+        background: transparent; /* Input background */
+        border-radius: 0;
+	}
+	nav form.show .form-input button {
+		width: 36px;
+		height: 36px;
+		border-radius: 50%; /* Make close button circular */
+		color: var(--light);
+		background: var(--red); /* Red background for 'X' */
+        font-size: 18px;
+        padding: 0;
+	}
+	nav form.show ~ .notification,
+	nav form.show ~ .profile,
+    nav form.show ~ .swith-lm,
+    nav form.show ~ .nav-link /* Hide other items when search is active */
+     {
+		display: none;
+	}
+    /* Adjust dropdown positions/widths for small screens */
+    nav .notification-menu { width: calc(100vw - 40px); max-width: 300px; right: 10px; }
+    nav .profile-menu { width: 180px; right: 10px; }
+}
+
+
+
+
+
+
+
+
+
+/*
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #A1CBFF;
+}
+
+.header-basic {
+  width: 100%;
+  height: 50px;
+  background-color: #2D4161; 
+  color: #CFC9C8;
+  padding: 10px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000; 
+}
+
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.header-basic .logo {
+  font-size: 50px;
+}
+
+.header-basic nav a {
+  color: #CFC9C8;
+  text-decoration: none;
+  padding: 10px 20px;
+  font-size: 20px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.header-basic nav a:hover {
+  background-color: #f56f3a;
+  border-radius: 50px;
+}
+  */

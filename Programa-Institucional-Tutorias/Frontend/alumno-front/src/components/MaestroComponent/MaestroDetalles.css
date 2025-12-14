@@ -1,0 +1,273 @@
+/* src/components/MaestroDetallesComponent.css */
+
+/* --- Variables (Asegúrate que estén definidas globalmente o cópialas aquí) --- */
+/* Si no las tienes en index.css o similar, descomenta y usa estas: */
+/*
+:root {
+	--poppins: 'Poppins', sans-serif;
+	--lato: 'Lato', sans-serif;
+	--light: #F9F9F9;
+	--blue: #3C91E6;
+	--light-blue: #CFE8FF;
+	--grey: #eee;
+	--dark-grey: #AAAAAA;
+	--dark: #342E37;
+	--red: #DB504A;
+	--yellow: #FFCE26;
+	--light-yellow: #FFF2C6;
+	--orange: #FD7238;
+	--light-orange: #FFE0D3;
+}
+body.dark {
+	--light: #0C0C1E;
+	--grey: #060714;
+	--dark: #FBFBFB;
+    --light-blue: #1a2a4a;
+    --dark-grey: #555;
+}
+*/
+
+/* --- Contenedor Principal --- */
+.details-container {
+    padding: 36px 24px;
+    font-family: var(--poppins);
+    color: var(--dark);
+    background-color: var(--grey);
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 56px - 70px); /* Ajustar altura según tu navbar/footer */
+  }
+  
+  /* --- Tarjeta de Detalles --- */
+  .details-card {
+    background: var(--light);
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 700px; /* Ancho máximo de la tarjeta */
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* --- Encabezado de Detalles --- */
+  .details-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--grey); /* Línea divisoria sutil */
+  }
+  
+  .details-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover; /* Si usaras imagen */
+    background-color: var(--light-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px; /* Tamaño del icono dentro del avatar */
+    color: var(--blue);
+    flex-shrink: 0; /* Evita que se encoja */
+    border: 3px solid var(--light); /* Borde opcional */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+  }
+  
+  .details-header-info h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0 0 5px 0;
+  }
+  
+  .details-header-info p {
+    font-size: 15px;
+    color: var(--dark-grey);
+    margin: 0;
+    word-break: break-all; /* Evita desbordamiento de texto largo */
+  }
+  
+  /* --- Cuerpo de Detalles --- */
+  .details-body {
+    display: grid; /* Organiza los items */
+    gap: 18px; /* Espacio entre items */
+  }
+  
+  /* --- Item Individual de Detalle --- */
+  .detail-item {
+    display: flex;
+    align-items: flex-start; /* Alinear icono y texto arriba */
+    gap: 15px; /* Espacio entre icono y contenido */
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 8px 0; /* Espaciado vertical */
+  }
+  
+  .detail-icon {
+    color: var(--blue); /* Color del icono */
+    font-size: 20px; /* Tamaño del icono */
+    margin-top: 2px; /* Ajuste vertical */
+    width: 25px; /* Ancho fijo para alinear texto */
+    text-align: center;
+    flex-shrink: 0;
+  }
+  
+  .detail-content {
+      flex-grow: 1; /* Ocupa el espacio restante */
+  }
+  
+  .detail-content .label {
+    display: block; /* Etiqueta arriba */
+    font-weight: 500;
+    color: var(--dark-grey); /* Color gris para etiqueta */
+    margin-bottom: 3px; /* Espacio etiqueta-valor */
+    font-size: 13px; /* Tamaño pequeño para etiqueta */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.5px; /* Espaciado ligero */
+  }
+  
+  .detail-content .value {
+    font-weight: 500; /* Valor ligeramente resaltado */
+    color: var(--dark);
+    word-break: break-word; /* Evita desbordamiento */
+  }
+  
+  /* --- Estilos para Badge de Tutor --- */
+  .status-badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+      display: inline-block; /* Necesario para padding */
+  }
+  .status-badge.tutor-yes {
+      background-color: rgba(54, 162, 235, 0.2); /* Fondo azul claro */
+      color: var(--blue);
+  }
+  .status-badge.tutor-no {
+      background-color: rgba(255, 99, 132, 0.2); /* Fondo rojo claro */
+      color: var(--red);
+  }
+  
+  /* --- Acciones (Botón Volver) --- */
+  .details-actions {
+    display: flex;
+    justify-content: flex-end; /* Botón a la derecha */
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--grey); /* Línea divisoria */
+  }
+  
+  .btn-back {
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--dark-grey);
+    background-color: var(--light); /* Fondo como la tarjeta */
+    color: var(--dark-grey); /* Texto gris */
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .btn-back:hover {
+    background-color: var(--grey); /* Fondo gris claro hover */
+    border-color: var(--grey);
+    color: var(--dark);
+    transform: translateY(-2px); /* Efecto elevación */
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+  
+  /* --- Estado de Carga / Error --- */
+  .loading-container {
+    padding: 36px 24px;
+    font-family: var(--poppins);
+    color: var(--dark);
+    background-color: var(--grey);
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 56px - 70px);
+    text-align: center;
+  }
+  
+  .loading-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+    color: var(--dark-grey);
+  }
+  
+  .loading-message i {
+    font-size: 40px;
+    color: var(--blue);
+    /* Para animación de spin, asegúrate que el icono en JSX tenga la clase bx-spin */
+    /* Ejemplo: <i className='bx bx-loader-alt bx-spin'></i> */
+  }
+  
+  /* --- Responsividad --- */
+  @media screen and (max-width: 768px) {
+      .details-card {
+          max-width: 90%;
+          padding: 25px 30px;
+      }
+      .details-header {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 10px;
+          margin-bottom: 20px;
+      }
+      .details-avatar {
+          width: 100px; /* Avatar más grande */
+          height: 100px;
+          font-size: 50px;
+      }
+       .details-body {
+           gap: 15px;
+       }
+  }
+  
+  @media screen and (max-width: 576px) {
+      .details-container {
+          padding: 24px 16px;
+      }
+      .details-card {
+          max-width: 100%;
+          padding: 20px;
+      }
+      /* Apilar icono, label y valor en móvil */
+      .detail-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 5px;
+      }
+      .detail-icon {
+          margin-bottom: 3px;
+          width: auto; /* Ancho automático cuando está apilado */
+      }
+      .detail-content .label {
+          font-size: 12px;
+      }
+       .detail-content .value {
+          font-size: 14px;
+      }
+      .btn-back {
+          width: 100%; /* Botón ocupa todo el ancho */
+          justify-content: center; /* Centrar icono y texto */
+      }
+  }

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1B396A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo circular -->
+  <circle cx="50" cy="50" r="48" fill="url(#grad1)"/>
+  
+  <!-- Libro abierto -->
+  <path d="M 30 35 Q 30 30 35 30 L 48 30 L 48 65 L 35 65 Q 30 65 30 60 Z" fill="#ffffff" opacity="0.95"/>
+  <path d="M 70 35 Q 70 30 65 30 L 52 30 L 52 65 L 65 65 Q 70 65 70 60 Z" fill="#ffffff" opacity="0.95"/>
+  
+  <!-- Líneas del libro (página izquierda) -->
+  <line x1="35" y1="38" x2="45" y2="38" stroke="#1B396A" stroke-width="1.5" opacity="0.7"/>
+  <line x1="35" y1="43" x2="45" y2="43" stroke="#1B396A" stroke-width="1.5" opacity="0.7"/>
+  <line x1="35" y1="48" x2="43" y2="48" stroke="#1B396A" stroke-width="1.5" opacity="0.7"/>
+  
+  <!-- Líneas del libro (página derecha) -->
+  <line x1="55" y1="38" x2="65" y2="38" stroke="#1B396A" stroke-width="1.5" opacity="0.7"/>
+  <line x1="55" y1="43" x2="65" y2="43" stroke="#1B396A" stroke-width="1.5" opacity="0.7"/>
+  <line x1="57" y1="48" x2="65" y2="48" stroke="#1B396A" stroke-width="1.5" opacity="0.7"/>
+  
+  <!-- Estrella de excelencia (arriba del libro) -->
+  <path d="M 50 18 L 52 24 L 58 24 L 53 28 L 55 34 L 50 30 L 45 34 L 47 28 L 42 24 L 48 24 Z" fill="#fbbf24" stroke="#f59e0b" stroke-width="0.5"/>
+  
+  <!-- Iniciales PIT en la parte inferior -->
+  <text x="50" y="80" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">PIT</text>
+</svg>

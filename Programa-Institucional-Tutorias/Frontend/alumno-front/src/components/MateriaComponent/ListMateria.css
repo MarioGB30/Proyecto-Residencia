@@ -1,0 +1,517 @@
+/* src/lista.css */
+
+/* --- Variables (Asegúrate que estén definidas si no son globales) --- */
+:root {
+	--poppins: 'Poppins', sans-serif;
+	--lato: 'Lato', sans-serif;
+	--light: #F9F9F9;
+	--blue: #3C91E6;
+    --light-blue: #CFE8FF;
+	--grey: #eee;
+	--dark-grey: #AAAAAA;
+    --dark-grey-hover: #999; /* Para hover de botones secundarios */
+	--dark: #342E37;
+	--red: #DB504A;
+    --light-red: rgba(219, 80, 74, 0.1);
+	--yellow: #FFCE26;
+    --light-yellow: rgba(255, 206, 38, 0.15);
+	--orange: #FD7238;
+    --green: #198754; /* Verde Bootstrap para éxito */
+    --light-green: rgba(25, 135, 84, 0.15);
+    --teal: #20c997; /* Teal Bootstrap para info */
+    --light-teal: rgba(32, 201, 151, 0.1);
+    --cyan: #0dcaf0; /* Cyan Bootstrap */
+    --light-cyan: rgba(13, 202, 240, 0.1);
+}
+
+/* Opcional: Define fuentes si no están cargadas globalmente */
+/* @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap'); */
+
+/* --- Tema Oscuro (Opcional, si tienes un toggle) --- */
+body.dark {
+	--light: #1a1a1a; /* Fondo más oscuro */
+	--grey: #2a2a2a; /* Gris oscuro para elementos */
+    --dark-grey: #8b949e;
+    --dark-grey-hover: #a0a8b1;
+	--dark: #e0e0e0; /* Texto claro */
+    --light-blue: #1a2a4a; /* Azul oscuro para fondos seleccionados */
+    --light-red: rgba(219, 80, 74, 0.25);
+    --light-yellow: rgba(255, 206, 38, 0.2);
+    --light-green: rgba(25, 135, 84, 0.2);
+    --light-teal: rgba(32, 201, 151, 0.2);
+    --light-cyan: rgba(13, 202, 240, 0.2);
+}
+body.dark .data-table-container {
+    background: #222; /* Fondo de tarjeta en modo oscuro */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+body.dark .data-table thead th {
+    border-bottom: 2px solid #444;
+}
+body.dark .data-table tbody td {
+    border-bottom: 1px solid #444;
+}
+body.dark .data-table tbody tr:hover {
+    background: #333;
+}
+body.dark .empty-state, body.dark .loading-state {
+    color: var(--dark-grey);
+}
+
+/* --- Contenedor Principal - Materias --- */
+.list-materia-container { /* Cambiado de list-tutor-container */
+  padding: 36px 24px;
+  font-family: var(--poppins), sans-serif; /* Añadir sans-serif como fallback */
+  color: var(--dark);
+  background-color: var(--grey); /* Fondo general gris claro */
+  flex-grow: 1;
+  min-height: calc(100vh - 56px); /* Ajustar según altura de navbar/footer */
+}
+
+/* --- Encabezado - Materias --- */
+.list-materia-header { /* Cambiado de list-tutor-header */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 30px; /* Más espacio inferior */
+  padding-bottom: 15px; /* Línea sutil debajo */
+  border-bottom: 1px solid var(--dark-grey);
+}
+
+.list-materia-title { /* Cambiado de list-tutor-title */
+  font-size: 28px; /* Ligeramente más pequeño */
+  font-weight: 600;
+  color: var(--dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Más espacio para el icono */
+}
+
+.list-materia-title i {
+    color: var(--blue); /* Icono azul */
+    font-size: 30px; /* Icono más grande */
+    /* Efecto sutil */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* --- Botón "Nueva Materia" --- */
+.btn-add-materia { /* Cambiado de btn-add-tutor */
+  height: 40px; /* Un poco más alto */
+  padding: 0 20px;
+  border-radius: 20px; /* Menos redondeado que 36px */
+  background: var(--green); /* Usar verde para añadir */
+  color: var(--light);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease; /* Transición más suave */
+  font-family: var(--lato), sans-serif;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-add-materia:hover {
+  background-color: #157347; /* Verde más oscuro */
+  transform: translateY(-2px); /* Efecto levantar */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+.btn-add-materia i {
+    font-size: 18px; /* Tamaño icono botón */
+}
+
+/* --- Contenedor de la Tabla (Tarjeta) --- */
+.data-table-container {
+  border-radius: 15px; /* Bordes menos redondeados */
+  background: var(--light);
+  padding: 24px;
+  overflow-x: auto; /* Importante para tablas anchas */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+}
+
+/* --- Tabla --- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse; /* Asegura que los bordes se unan */
+  color: var(--dark);
+}
+
+.data-table thead th {
+  padding: 14px 12px; /* Más padding */
+  font-size: 13px; /* Un poco más grande */
+  text-align: left;
+  border-bottom: 2px solid var(--blue); /* Borde inferior azul */
+  color: var(--dark); /* Cabeceras más oscuras */
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+.data-table thead th i {
+    margin-right: 8px;
+    font-size: 15px;
+    vertical-align: middle;
+    color: var(--blue); /* Iconos de cabecera azules */
+}
+
+.data-table tbody td {
+  padding: 12px 12px; /* Ajustar padding */
+  border-bottom: 1px solid var(--grey);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+/* Estilo para celdas específicas si se necesita */
+.data-table .materia-id-cell { font-weight: 500; color: var(--dark-grey); }
+.data-table .materia-clave-cell { font-family: 'Courier New', Courier, monospace; background-color: var(--light-blue); padding: 4px 8px; border-radius: 4px; display: inline-block; }
+.data-table .materia-nombre-cell { font-weight: 500; }
+
+body.dark .data-table .materia-clave-cell { background-color: rgba(59, 130, 246, 0.2); color: var(--light-blue); } /* Ajuste dark mode */
+
+
+.data-table tbody tr:nth-child(even) {
+    background-color: var(--grey); /* Rayas en la tabla (opcional) */
+}
+body.dark .data-table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.03); /* Rayas sutiles en dark */
+}
+
+.data-table tbody tr:hover {
+  background: var(--light-blue); /* Resaltar fila al pasar el mouse */
+  cursor: default; /* O pointer si la fila es clickeable */
+}
+body.dark .data-table tbody tr:hover {
+    background: rgba(59, 130, 246, 0.15);
+}
+
+/* --- Botones de Acción en Tabla - Materias --- */
+.action-buttons-materia { /* Cambiado de action-buttons-tutor */
+    display: flex;
+    gap: 8px; /* Espacio entre botones */
+    align-items: center;
+}
+
+.action-btn-materia { /* Cambiado de action-btn-tutor */
+  padding: 0; /* Quitar padding, controlar tamaño con width/height */
+  font-size: 12px;
+  border-radius: 50%; /* Botones redondos */
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; /* Tamaño fijo */
+  height: 32px; /* Tamaño fijo */
+  color: var(--light); /* Iconos blancos por defecto */
+}
+.action-btn-materia i {
+    font-size: 16px; /* Iconos dentro de botones */
+    line-height: 1;
+}
+.action-btn-materia:hover {
+    opacity: 0.85;
+    transform: scale(1.1); /* Efecto de escala al pasar el mouse */
+}
+
+/* Colores específicos para botones de materia */
+.btn-materia-details { background-color: var(--blue); } /* Detalles: Azul */
+.btn-materia-edit { background-color: var(--orange); } /* Editar: Naranja */
+.btn-materia-delete { background-color: var(--red); } /* Eliminar: Rojo */
+
+/* --- Estado Vacío / Carga --- */
+.empty-state, .loading-state {
+    text-align: center;
+    padding: 60px 20px; /* Más padding */
+    color: var(--dark-grey);
+    font-size: 18px; /* Texto más grande */
+    background-color: var(--light); /* Fondo como la tabla */
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+.empty-state i, .loading-state i {
+    font-size: 54px; /* Icono más grande */
+    display: block;
+    margin-bottom: 20px;
+    color: var(--blue); /* Icono azul */
+    opacity: 0.7;
+}
+.loading-state i {
+     animation: spin 1.5s linear infinite;
+     color: var(--orange); /* Icono de carga naranja */
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.empty-state p, .loading-state p {
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+/* --- Mensaje de Error --- */
+.error-message { /* Estilo específico para errores */
+    padding: 15px 20px;
+    background-color: var(--light-red);
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.error-message i {
+    font-size: 20px;
+}
+
+/* --- MANTENER ESTILOS DE MODAL (para MateriaDetallesComponent) --- */
+/* --- Estilos para Modales --- */
+.modal-backdrop-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fondo oscuro semitransparente */
+    z-index: 2010; /* Encima del sidebar/navbar pero debajo del modal */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* Inicialmente no interactuable */
+}
+.modal-open .modal-backdrop-custom { /* Añadir clase 'modal-open' al body cuando se abre */
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-custom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2020; /* Encima del backdrop */
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: scale(0.95);
+    pointer-events: none;
+    overflow-y: auto; /* Permitir scroll si el modal es largo */
+    padding: 20px; /* Espacio por si se encoge mucho */
+}
+.modal-open .modal-custom {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* Estilos internos del modal (similar a Bootstrap pero adaptado) */
+.modal-custom .modal-dialog {
+    width: 100%;
+    max-width: 800px; /* Ancho máximo del modal (lg) */
+    margin: 1.75rem auto; /* Margen superior/inferior */
+    pointer-events: none; /* El contenido sí será interactuable */
+}
+.modal-open .modal-custom .modal-dialog {
+    pointer-events: auto;
+}
+
+.modal-custom .modal-content {
+    background-color: var(--light);
+    border-radius: 15px; /* Bordes redondeados */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: none;
+    color: var(--dark);
+    overflow: hidden; /* Para que los bordes redondeados corten bien */
+}
+body.dark .modal-custom .modal-content {
+    background-color: #2a2a2a; /* Fondo modal dark */
+}
+
+
+.modal-custom .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--grey);
+    background-color: var(--light); /* Fondo ligeramente diferente opcional */
+}
+body.dark .modal-custom .modal-header {
+    background-color: #333;
+    border-bottom: 1px solid #444;
+}
+
+.modal-custom .modal-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.modal-custom .modal-title i {
+    color: var(--blue);
+}
+
+.modal-custom .btn-close { /* Estilo del botón de cerrar */
+    background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e") center/1em auto no-repeat;
+    border: 0;
+    border-radius: .25rem;
+    opacity: .5;
+    padding: .5rem;
+    cursor: pointer;
+    transition: opacity .15s ease-in-out;
+}
+.modal-custom .btn-close:hover { opacity: .75; }
+body.dark .modal-custom .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+
+
+.modal-custom .modal-body {
+    padding: 24px;
+    max-height: 65vh; /* Altura máxima para el cuerpo */
+    overflow-y: auto; /* Scroll si el contenido excede */
+}
+body.dark .modal-custom .modal-body {
+    border-top: 1px solid #444; /* Separador sutil en dark */
+    border-bottom: 1px solid #444;
+}
+
+
+.modal-custom .modal-footer {
+    display: flex;
+    justify-content: flex-end; /* Botones a la derecha */
+    align-items: center;
+    padding: 16px 24px;
+    /* border-top: 1px solid var(--grey); */ /* Quitar borde superior footer */
+    gap: 10px;
+    background-color: var(--grey); /* Fondo footer ligeramente distinto */
+}
+body.dark .modal-custom .modal-footer {
+    background-color: #222; /* Footer dark */
+}
+
+/* Estilos específicos dentro del modal Asignar */
+.modal-custom .search-input { /* Input de búsqueda */
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid var(--dark-grey); /* Borde más visible */
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    background-color: var(--light);
+    color: var(--dark);
+}
+.modal-custom .search-input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+body.dark .modal-custom .search-input {
+    background-color: #333;
+    border-color: #555;
+}
+
+.modal-custom .list-group-item { /* Adaptar estilos de list-group si los usas en modales */
+    background-color: var(--light);
+    border: 1px solid var(--grey);
+    color: var(--dark);
+    margin-bottom: -1px; /* Solapar bordes */
+    transition: background-color 0.2s ease;
+}
+.modal-custom .list-group-item:hover {
+    background-color: var(--grey);
+}
+.modal-custom .list-group-item.active {
+    background-color: var(--blue);
+    border-color: var(--blue);
+    color: var(--light);
+}
+body.dark .modal-custom .list-group-item {
+    background-color: #2a2a2a;
+    border-color: #444;
+}
+body.dark .modal-custom .list-group-item:hover {
+    background-color: #383838;
+}
+body.dark .modal-custom .list-group-item.active {
+    background-color: var(--blue);
+    border-color: var(--blue);
+}
+.modal-custom .list-group-item label { cursor: pointer; width: 100%; }
+.modal-custom .list-group-item input[type="checkbox"] { margin-top: 0.3rem; } /* Alinear checkbox */
+
+
+/* Botones del Footer del Modal */
+.modal-footer .btn-modal-secondary,
+.modal-footer .btn-modal-primary {
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+.modal-footer .btn-modal-secondary {
+    background-color: var(--dark-grey);
+    color: var(--light);
+}
+.modal-footer .btn-modal-secondary:hover {
+    background-color: var(--dark-grey-hover);
+    transform: translateY(-1px);
+}
+.modal-footer .btn-modal-primary {
+    background-color: var(--blue);
+    color: var(--light);
+}
+.modal-footer .btn-modal-primary:hover {
+    background-color: #2a7acc;
+     transform: translateY(-1px);
+}
+.modal-footer .btn-modal-primary:disabled {
+    background-color: var(--dark-grey);
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- FIN Estilos MODAL --- */
+
+
+/* --- Responsividad --- */
+@media screen and (max-width: 768px) {
+    .list-materia-title { font-size: 24px; }
+    .list-materia-title i { font-size: 28px; }
+    .data-table thead {
+        /* Opcional: Ocultar cabecera y usar data-label en móvil */
+        display: none;
+    }
+     .data-table tbody td {
+        /* Opcional: Mostrar como bloques en móvil */
+        display: block; text-align: right; border-bottom: none;
+        padding-left: 50%; position: relative;
+    }
+    .data-table tbody td::before {
+        content: attr(data-label); position: absolute; left: 10px;
+        font-weight: bold; text-align: left; }
+    .action-buttons-materia { justify-content: flex-start; } /* Alinear botones */
+}
+
+@media screen and (max-width: 576px) {
+  .list-materia-container { padding: 24px 15px; }
+  .list-materia-header { flex-direction: column; align-items: stretch; gap: 15px; }
+  .btn-add-materia { width: 100%; }
+  .data-table-container { padding: 15px; border-radius: 10px; }
+   .data-table th, .data-table td { font-size: 13px; padding: 10px 8px; }
+   /* Si no ocultaste thead, esto ayuda */
+   .data-table th:nth-child(1), .data-table td:nth-child(1) { display: none; } /* Ocultar ID en móvil */
+   .data-table th:nth-child(4), .data-table td:nth-child(4) { display: none; } /* Ocultar Carrera en móvil */
+   .data-table th:nth-child(5), .data-table td:nth-child(5) { display: none; } /* Ocultar SATCA en móvil */
+}

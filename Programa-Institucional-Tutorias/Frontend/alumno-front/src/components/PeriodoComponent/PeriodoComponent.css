@@ -1,0 +1,133 @@
+/* ====== FORMULARIO DE REGISTRO / EDICIÓN DE PERIODO ====== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.periodo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #efefef;
+  padding: 20px;
+  animation: fadeInUp 0.6s ease-in-out;
+}
+
+.periodo-card {
+  background-color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  width: 100%;
+  max-width: 550px;
+  border: 1px solid #dcdcdc;
+  animation: fadeInUp 0.8s ease forwards;
+  transform: translateY(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.periodo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.periodo-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1b396a;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+}
+
+.periodo-form {
+  animation: fadeInUp 0.7s ease-in-out;
+}
+
+.periodo-form label {
+  display: block;
+  color: #1b396a;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.periodo-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.periodo-form input:focus {
+  border-color: #1b396a;
+  box-shadow: 0 0 0 3px rgba(27, 57, 106, 0.2);
+  transform: scale(1.01);
+}
+
+.periodo-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.periodo-btn {
+  display: block;
+  width: 100%;
+  background-color: #1b396a;
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+.periodo-btn:hover {
+  background-color: #16315b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(27, 57, 106, 0.3);
+}
+
+
+
+.btn-container {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.calendar-input {
+  appearance: none;
+  background-color: #f8fafc;
+  color: #1b396a;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 10px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.calendar-input:hover {
+  border-color: #1b396a;
+}
+
+.calendar-input:focus {
+  outline: none;
+  border-color: #1b396a;
+  box-shadow: 0 0 0 3px rgba(27, 57, 106, 0.2);
+}
+.calendar-input::-webkit-calendar-picker-indicator {
+  filter: invert(30%) sepia(20%) saturate(500%) hue-rotate(180deg)
+    brightness(90%) contrast(85%);
+}
